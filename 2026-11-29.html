@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日AI早知道 · 2026年11月29日</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: #0f0f13; color: #e8e8f0; min-height: 100vh; padding: 0 0 60px; }
+    .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 40px 20px 36px; text-align: center; border-bottom: 1px solid rgba(99,102,241,0.2); position: relative; overflow: hidden; }
+    .header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.15) 0%, transparent 70%); }
+    .header-badge { display: inline-block; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.4); color: #a5b4fc; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 100px; margin-bottom: 14px; text-transform: uppercase; }
+    .header h1 { font-size: clamp(22px, 5vw, 32px); font-weight: 700; color: #fff; letter-spacing: -0.02em; position: relative; }
+    .header h1 span { color: #818cf8; }
+    .header .date { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.4); position: relative; }
+    .container { max-width: 780px; margin: 0 auto; padding: 0 16px; }
+    .section-title { display: flex; align-items: center; gap: 10px; margin: 36px 0 16px; }
+    .section-title .icon { width: 32px; height: 32px; background: rgba(99,102,241,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .section-title h2 { font-size: 18px; font-weight: 700; color: #c7d2fe; letter-spacing: -0.01em; }
+    .section-title .count { margin-left: auto; font-size: 12px; color: rgba(255,255,255,0.3); }
+    .news-grid { display: flex; flex-direction: column; gap: 10px; }
+    .news-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 16px 18px; transition: border-color 0.2s, background 0.2s; }
+    .news-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(99,102,241,0.3); }
+    .news-card .meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .news-card .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.05em; }
+    .tag-hot { background: rgba(239,68,68,0.15); color: #fca5a5; }
+    .tag-tech { background: rgba(59,130,246,0.15); color: #93c5fd; }
+    .tag-gov { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+    .tag-biz { background: rgba(245,158,11,0.15); color: #fcd34d; }
+    .tag-med { background: rgba(168,85,247,0.15); color: #d8b4fe; }
+    .news-card .news-date { font-size: 11px; color: rgba(255,255,255,0.3); }
+    .news-card h3 { font-size: 15px; font-weight: 600; color: #f0f0ff; line-height: 1.5; margin-bottom: 6px; }
+    .news-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+    .news-card .source { margin-top: 8px; font-size: 11px; color: rgba(255,255,255,0.25); }
+    .news-card .source::before { content: '来源：'; }
+    .news-card .read-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 12px; color: #818cf8; text-decoration: none; border: 1px solid rgba(99,102,241,0.25); padding: 3px 10px; border-radius: 6px; transition: background 0.2s, border-color 0.2s; }
+    .news-card .read-more:hover { background: rgba(99,102,241,0.12); border-color: rgba(99,102,241,0.5); }
+    .news-card .read-more::after { content: ' →'; }
+    .insight-card { background: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(139,92,246,0.06) 100%); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 24px; position: relative; overflow: hidden; }
+    .insight-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%); pointer-events: none; }
+    .insight-topic { display: inline-flex; align-items: center; gap: 6px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; color: #a5b4fc; margin-bottom: 16px; }
+    .insight-card h3 { font-size: 17px; font-weight: 700; color: #e0e7ff; line-height: 1.5; margin-bottom: 20px; }
+    .insight-block { margin-bottom: 20px; }
+    .insight-block:last-child { margin-bottom: 0; }
+    .insight-block-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #a5b4fc; margin-bottom: 10px; letter-spacing: 0.02em; }
+    .insight-block-title .dot { width: 6px; height: 6px; border-radius: 50%; background: #818cf8; flex-shrink: 0; }
+    .insight-block ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .insight-block ul li { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; padding-left: 14px; position: relative; }
+    .insight-block ul li::before { content: '·'; position: absolute; left: 0; color: #6366f1; font-weight: 700; }
+    .insight-block p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+    .insight-block .highlight { background: rgba(99,102,241,0.1); border-left: 2px solid #6366f1; padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 10px; font-size: 13px; color: #c7d2fe; line-height: 1.7; font-style: italic; }
+    .worker-tips { display: flex; flex-direction: column; gap: 8px; }
+    .worker-tip { display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px; }
+    .worker-tip .num { width: 20px; height: 20px; background: rgba(99,102,241,0.2); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #a5b4fc; flex-shrink: 0; margin-top: 1px; }
+    .worker-tip p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+    .footer { text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: rgba(255,255,255,0.2); }
+    .footer span { color: rgba(99,102,241,0.6); }
+  </style>
+</head>
+<body>
+<div class="header">
+  <div class="header-badge">🤖 每日AI早知道</div>
+  <h1>每日AI早知道 · <span>2026</span></h1>
+  <div class="date">11月29日（周日）· 由小猪猪🐷整理</div>
+</div>
+<div class="container">
+  <div class="section-title">
+    <div class="icon">📰</div>
+    <h2>行业动态</h2>
+    <span class="count">7 条 · 最近 48 小时</span>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-hot">🔥 热点</span>
+        <span class="news-date">2026-11-29</span>
+      </div>
+      <h3>OpenAI 反诉苹果窃密，AI 硬件之争白热化</h3>
+      <p>11月27日，OpenAI 在加州圣何塞联邦法院对苹果提起反诉，指控苹果自身窃取 OpenAI 商业机密，并在 OpenAI 筹备发售 AI 设备之际“胁迫和威胁”同时为两家公司供货的供应商，称其“不择手段进行不公平竞争”。事件源自苹果今年 7 月起诉 OpenAI 挖角带走商业机密，双方从人才争夺升级到供应链与 AI 设备主导权之争。</p>
+      <div class="source">金融时报 / IT之家</div>
+      <a class="read-more" href="https://www.ithome.com/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 商业</span>
+        <span class="news-date">2026-11-29</span>
+      </div>
+      <h3>AI 视频平台 LibTV 母公司演语科技完成近 2 亿美元融资，估值 32 亿美元</h3>
+      <p>11月27日晚多家媒体报道，LiblibAI、LibTV 母公司北京演语科技完成新一轮近 2 亿美元融资，投后估值达 32 亿美元；今年 6 月其才以 20.5 亿美元估值完成 3 亿美元 B+ 轮。截至今年 5 月公司 ARR 超 3 亿美元，LibTV 贡献过半收入。AI 短剧《被裁掉的女孩》单集成本约 1 万元、制作周期不超 3 天，抖音播放量超 2.2 亿。</p>
+      <div class="source">证券日报</div>
+      <a class="read-more" href="https://www.stcn.com/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 产品</span>
+        <span class="news-date">2026-11-29</span>
+      </div>
+      <h3>豆包大模型已服务八成国内头部电视厂商，双十一相关电视销售额破亿</h3>
+      <p>字节火山引擎 11月27日宣布，豆包大模型已覆盖创维、长虹、海信、TCL 等八成国内头部电视厂商，并已推出量产量产机型。方案采用“端侧实时语音智能体 + 云端智能体”协同：前台负责自然语言交互，后台调用内容生成、问答、学习等服务。2026 双十一期间，这些品牌的豆包版电视在抖音电商渠道整体销售额破亿。</p>
+      <div class="source">火山引擎 / IT之家</div>
+      <a class="read-more" href="https://www.ithome.com/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 资讯</span>
+        <span class="news-date">2026-11-29</span>
+      </div>
+      <h3>腾讯混元发布 3D 大模型 Hy3D 3.6，强化高模与 PBR 材质生成</h3>
+      <p>11月27日腾讯混元发布新一代 3D 大模型 Hy3D 3.6，面向专业 3D 创作，重点优化几何表面整洁度、结构清晰度、高模刻画细腻度与 PBR 材质贴图合理性。模型已上线腾讯云 Token Hub 对外提供 API，腾讯 AI 创意智能体 Miora、游戏资产生成平台 LAP、影视 AI 平台 WorkRally 均已接入。3D 内容生产的“中间环节”正被模型吞掉。</p>
+      <div class="source">腾讯混元 / 北京商报</div>
+      <a class="read-more" href="https://cloud.tencent.com/product/hunyuan" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 产业</span>
+        <span class="news-date">2026-11-29</span>
+      </div>
+      <h3>高交会在深圳闭幕：AI 从概念演示走向工业制造与民生服务</h3>
+      <p>第二十八届中国国际高新技术成果交易会 11月28日在深圳闭幕。现场 AI 成果普遍从“能演示”转向“能干活”：思谋科技的工业视觉传感器 FST100 可实现毫秒级速度、微米级精度质检，最快一秒检测 50 个电子元器件；低空出行、民生服务等场景也出现大量可交付方案，并吸引海内外客商对接合作。</p>
+      <div class="source">中新网 / 新浪财经</div>
+      <a class="read-more" href="http://finance.sina.com.cn/roll/2026-11-28/doc-inkahzta9221734.shtml" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 资讯</span>
+        <span class="news-date">2026-11-29</span>
+      </div>
+      <h3>vLLM 新版优化国产昇腾适配，推理框架成国产算力“标配层”</h3>
+      <p>开源推理框架 vLLM 发布新版本，优化昇腾芯片适配，新增连续批调度、长上下文显存压缩等工具。此前 Kimi K3.1 Pro 万亿参数 MoE 模型公开权重的次日，昇腾便依托 vLLM Ascend 与 SGLang 完成 0Day 推理适配；寒武纪也基于 vLLM 完成 DeepSeek-V4 系列 Day 0 适配并开源代码。推理框架正在成为国产芯片与模型之间的关键中间层。</p>
+      <div class="source">开源社区 / 网易科技</div>
+      <a class="read-more" href="https://www.163.com/dy/article/LCMCMBFM0553TDTR.html" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 资讯</span>
+        <span class="news-date">2026-11-29</span>
+      </div>
+      <h3>微软韦青：AI 应像电和空气一样“日用而不知”，但要守住人的判断力</h3>
+      <p>在 11月19日的新浪新闻 2026 探索大会上，微软中国 CTO 韦青提出：不必总问“AI 能做什么”，能被符号表达的事机器都可能处理，但人的思想难以被完整符号化。他强调要区分“做题”与“解题”，答案只是阶段性的，AI 的确定性容易让人放弃独立思考；日常工作已高度使用 AI，但不让渡自己的判断能力。</p>
+      <div class="source">新浪新闻 2026 探索大会</div>
+      <a class="read-more" href="http://baijiahao.baidu.com/s?id=1882991034591448204" target="_blank">查看原文</a>
+    </div></div>
+  <div class="section-title">
+    <div class="icon">💡</div>
+    <h2>今日洞察</h2>
+  </div>
+  <div class="insight-card">
+    <div class="insight-topic">🎯 今日话题</div>
+    <h3>AI 的竞争重心，正从「模型能力」转向「入口与闭环」</h3>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>事实</div>
+      <ul><li>入口之争：豆包拿下八成国内头部电视厂商，把大模型塞进客厅最大那块屏，AI 助理开始争夺家庭第一入口；</li><li>闭环之争：演语科技半年内估值从 20.5 亿跃到 32 亿美元，LibTV 靠“低价、快速出片”的短剧闭环证明 AI 视频已经能赚钱；</li><li>底座之争：OpenAI 与苹果互相起诉，表面是商业机密，实质是 AI 硬件未来由谁定义；而 vLLM 把国产芯片的适配周期压到 0Day，模型与算力的耦合越来越紧。</li></ul>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>观点</div>
+      <p>这一周最值得注意的不是某个模型又涨了多少分，而是几家公司在同时抢三样东西：谁离用户更近、谁能把内容变成现金流、谁掌握硬件与算力的定义权。高交会上那些能真干活的质检传感器，比任何 demo 都更能说明 AI 已经进入“交付”阶段。对普通从业者来说，这意味着单纯的“会用提示词”很快不再是优势，能定义场景、跑通链路、把 AI 塞进既有业务的人才会稀缺。</p>
+      <div class="highlight">答案越来越便宜，问题是越来越贵——AI 时代真正的护城河，是你知道该问什么。</div>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>打工人视角</div>
+      <div class="worker-tips"><div class="worker-tip"><div class="num">1</div><p>别只追模型发布：挑一个你所在业务里“每天都在重复、且结果可验收”的环节，用现成 API 做一个最小闭环，比研究十个榜单更有用。</p></div><div class="worker-tip"><div class="num">2</div><p>关注入口而非能力：电视、手机、车机、客服机器人——你所在的业务是否有一个“用户已经天天打开”的界面？把 AI 挂在那里，比新建一个 App 更靠谱。</p></div><div class="worker-tip"><div class="num">3</div><p>把人的判断力当资产：像韦青说的，区分“做题”和“解题”。让 AI 给候选方案，但结论、取舍和责任留在自己手上，并在团队里明确这条边界。</p></div></div>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <div class="footer">由 <span>小猪猪🐷</span> 自动整理 · 每日 09:00 更新</div>
+</div>
+</body>
+</html>
