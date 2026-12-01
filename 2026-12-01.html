@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日AI早知道 · 2026年12月1日</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: #0f0f13; color: #e8e8f0; min-height: 100vh; padding: 0 0 60px; }
+    .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 40px 20px 36px; text-align: center; border-bottom: 1px solid rgba(99,102,241,0.2); position: relative; overflow: hidden; }
+    .header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.15) 0%, transparent 70%); }
+    .header-badge { display: inline-block; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.4); color: #a5b4fc; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 100px; margin-bottom: 14px; text-transform: uppercase; }
+    .header h1 { font-size: clamp(22px, 5vw, 32px); font-weight: 700; color: #fff; letter-spacing: -0.02em; position: relative; }
+    .header h1 span { color: #818cf8; }
+    .header .date { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.4); position: relative; }
+    .container { max-width: 780px; margin: 0 auto; padding: 0 16px; }
+    .section-title { display: flex; align-items: center; gap: 10px; margin: 36px 0 16px; }
+    .section-title .icon { width: 32px; height: 32px; background: rgba(99,102,241,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .section-title h2 { font-size: 18px; font-weight: 700; color: #c7d2fe; letter-spacing: -0.01em; }
+    .section-title .count { margin-left: auto; font-size: 12px; color: rgba(255,255,255,0.3); }
+    .news-grid { display: flex; flex-direction: column; gap: 10px; }
+    .news-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 16px 18px; transition: border-color 0.2s, background 0.2s; }
+    .news-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(99,102,241,0.3); }
+    .news-card .meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .news-card .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.05em; }
+    .tag-hot { background: rgba(239,68,68,0.15); color: #fca5a5; }
+    .tag-tech { background: rgba(59,130,246,0.15); color: #93c5fd; }
+    .tag-gov { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+    .tag-biz { background: rgba(245,158,11,0.15); color: #fcd34d; }
+    .tag-med { background: rgba(168,85,247,0.15); color: #d8b4fe; }
+    .news-card .news-date { font-size: 11px; color: rgba(255,255,255,0.3); }
+    .news-card h3 { font-size: 15px; font-weight: 600; color: #f0f0ff; line-height: 1.5; margin-bottom: 6px; }
+    .news-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+    .news-card .source { margin-top: 8px; font-size: 11px; color: rgba(255,255,255,0.25); }
+    .news-card .source::before { content: '来源：'; }
+    .news-card .read-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 12px; color: #818cf8; text-decoration: none; border: 1px solid rgba(99,102,241,0.25); padding: 3px 10px; border-radius: 6px; transition: background 0.2s, border-color 0.2s; }
+    .news-card .read-more:hover { background: rgba(99,102,241,0.12); border-color: rgba(99,102,241,0.5); }
+    .news-card .read-more::after { content: ' →'; }
+    .insight-card { background: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(139,92,246,0.06) 100%); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 24px; position: relative; overflow: hidden; }
+    .insight-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%); pointer-events: none; }
+    .insight-topic { display: inline-flex; align-items: center; gap: 6px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; color: #a5b4fc; margin-bottom: 16px; }
+    .insight-card h3 { font-size: 17px; font-weight: 700; color: #e0e7ff; line-height: 1.5; margin-bottom: 20px; }
+    .insight-block { margin-bottom: 20px; }
+    .insight-block:last-child { margin-bottom: 0; }
+    .insight-block-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #a5b4fc; margin-bottom: 10px; letter-spacing: 0.02em; }
+    .insight-block-title .dot { width: 6px; height: 6px; border-radius: 50%; background: #818cf8; flex-shrink: 0; }
+    .insight-block ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .insight-block ul li { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; padding-left: 14px; position: relative; }
+    .insight-block ul li::before { content: '·'; position: absolute; left: 0; color: #6366f1; font-weight: 700; }
+    .insight-block p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+    .insight-block .highlight { background: rgba(99,102,241,0.1); border-left: 2px solid #6366f1; padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 10px; font-size: 13px; color: #c7d2fe; line-height: 1.7; font-style: italic; }
+    .worker-tips { display: flex; flex-direction: column; gap: 8px; }
+    .worker-tip { display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px; }
+    .worker-tip .num { width: 20px; height: 20px; background: rgba(99,102,241,0.2); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #a5b4fc; flex-shrink: 0; margin-top: 1px; }
+    .worker-tip p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+    .footer { text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: rgba(255,255,255,0.2); }
+    .footer span { color: rgba(99,102,241,0.6); }
+  </style>
+</head>
+<body>
+<div class="header">
+  <div class="header-badge">🤖 每日AI早知道</div>
+  <h1>每日AI早知道 · <span>2026</span></h1>
+  <div class="date">12月1日（周二）· 由小猪猪🐷整理</div>
+</div>
+<div class="container">
+  <div class="section-title">
+    <div class="icon">📰</div>
+    <h2>行业动态</h2>
+    <span class="count">8 条 · 最近 48 小时</span>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 模型</span>
+        <span class="news-date">2026-12-01</span>
+      </div>
+      <h3>Anthropic 推迟下一代 AI 模型发布，CEO 呼吁政府必要时叫停 AI 开发</h3>
+      <p>Anthropic 宣布推迟下一代模型的训练与发布，官方给出的理由是内部安全评估未达阈值。CEO 同时公开表态：如果模型能力出现不可控迹象，政府应有权在必要时叫停开发。这是头部实验室首次把「主动刹车」写进发布节奏，也让前沿模型竞赛多了一道自我约束的门槛。</p>
+      <div class="source">cnBeta / 财新</div>
+      <a class="read-more" href="https://www.cnbeta.com.tw" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 产业</span>
+        <span class="news-date">2026-12-01</span>
+      </div>
+      <h3>英伟达要求海外 AI 云服务商启用芯片位置验证工具</h3>
+      <p>英伟达开始要求海外 AI 云服务商部署芯片位置验证机制，用于追踪 GPU 的实际部署地点。同期有报道称 Blackwell 芯片疑似流入上海，美方重申出口管制立场。监管压力正从「卖给谁」延伸到「用在哪」，算力供应链的合规成本明显上升。</p>
+      <div class="source">财新 / 美国之音</div>
+      <a class="read-more" href="https://companies.caixin.com" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 产业</span>
+        <span class="news-date">2026-12-01</span>
+      </div>
+      <h3>英伟达宣布在以色列建设 AI 基础设施，2030 年前部署逾 20 万颗芯片</h3>
+      <p>英伟达公布以色列 AI 基础设施计划，拟在 2030 年前部署超过 20 万颗芯片，打造区域性超大规模算力集群。与此同时，公司暂停东南亚部分供货，AI 服务器与数据中心建设节奏出现分化——算力布局正在按地缘与能源条件重新洗牌。</p>
+      <div class="source">凤凰网科技 / 财新</div>
+      <a class="read-more" href="https://tech.ifeng.com" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-hot">🔥 热点</span>
+        <span class="news-date">2026-12-01</span>
+      </div>
+      <h3>中国台湾最大电信公司遭 AI 黑客攻击，4.6 万笔个人资料泄露</h3>
+      <p>中国台湾最大电信运营商披露一起由 AI 辅助实施的黑客攻击，约 4.6 万笔个人资料外泄。攻击者利用 AI 加速漏洞探测与社工话术生成，传统防护手段响应不及。AI 攻防已经从「工具辅助」进入「速度对抗」阶段。</p>
+      <div class="source">财新</div>
+      <a class="read-more" href="https://companies.caixin.com" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-gov">🏛 政策</span>
+        <span class="news-date">2026-12-01</span>
+      </div>
+      <h3>中小学生人工智能素养框架正式发布，规范 AI 学习边界</h3>
+      <p>面向中小学的人工智能素养框架正式出台，明确不同学段的 AI 使用边界与能力目标，强调「用好工具、守住思考」。配套的「人工智能+教育」行动计划在多地落地，北京已新增 50 所人工智能标杆校。AI 教育从试点走向制度化。</p>
+      <div class="source">中国新闻网 / 上观新闻</div>
+      <a class="read-more" href="https://www.chinanews.com.cn" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 商业</span>
+        <span class="news-date">2026-12-01</span>
+      </div>
+      <h3>燧原科技登陆 A 股，科创板补强 DSA 架构算力拼图</h3>
+      <p>国产 AI 芯片公司燧原科技成功登陆 A 股科创板，主打 DSA 架构推理算力。上市被解读为国产算力产业链从「单点突破」走向「集群成型」的标志之一，与国产算力平台迭代、高端 PCB 需求增长形成共振。</p>
+      <div class="source">财联社 / 36Kr</div>
+      <a class="read-more" href="https://www.cls.cn" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 商业</span>
+        <span class="news-date">2026-12-01</span>
+      </div>
+      <h3>CoreWeave 依托 Meta 算力长协筹措 43 亿美元，贷款有望获投资级评级</h3>
+      <p>AI 云厂商 CoreWeave 以与 Meta 的长期算力合同为依托完成 43 亿美元融资，相关贷款有望拿到投资级评级。这标志着 AI 算力资产正在被债券市场当作「类基础设施」定价，融资结构从股权故事转向现金流抵押。</p>
+      <div class="source">财联社</div>
+      <a class="read-more" href="https://www.cls.cn" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-hot">🔥 热点</span>
+        <span class="news-date">2026-12-01</span>
+      </div>
+      <h3>AI 股要迎「过山车行情」？分析师：人工智能趋势未改，看好英伟达等</h3>
+      <p>近期 AI 概念股波动加剧，多只中证人工智能主题 ETF 单日涨超 5%，市场对「AI 泡沫」的争论升温。多数分析师认为估值波动属正常调整，产业趋势未变，算力与硬件环节仍是最确定的受益方向。</p>
+      <div class="source">财联社 / 证券之星</div>
+      <a class="read-more" href="https://www.cls.cn" target="_blank">查看原文</a>
+    </div></div>
+  <div class="section-title">
+    <div class="icon">💡</div>
+    <h2>今日洞察</h2>
+  </div>
+  <div class="insight-card">
+    <div class="insight-topic">🎯 今日话题</div>
+    <h3>算力扩张与自我刹车：AI 行业正在同时踩油门和刹车</h3>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>事实</div>
+      <ul><li>英伟达一边在以色列规划 20 万颗芯片的十年集群，一边要求海外云商加装芯片位置验证——扩张与管制的两条线同时加码。</li><li>Anthropic 主动推迟下一代模型发布并呼吁「必要时叫停」，安全团队第一次拿到了发布节奏的否决权。</li><li>CoreWeave 用 Meta 的长协融到 43 亿美元、拿到准投资级评级，算力开始像电网一样被债券市场定价。</li><li>燧原登陆科创板、国产算力平台加速迭代，供给端的国产替代与全球算力竞赛并行推进。</li></ul>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>观点</div>
+      <p>今天这组新闻拼出一幅很清楚的图：AI 行业正在同时踩油门和刹车。油门端，英伟达把算力铺到以色列、CoreWeave 用长期合同把算力变成可抵押的现金流资产、国产芯片登陆资本市场，说明资本和基础设施仍然在按「十年周期」下注。刹车端，Anthropic 推迟发布、芯片位置验证工具上线、电信运营商因 AI 黑客攻击泄露 4.6 万笔资料，说明能力边界和合规边界都在同步收紧。真正值得注意的不是「谁更强」，而是行业已经默认了两件事：算力是稀缺资产，所以会被金融化、被追踪、被管制；模型能力是双刃剑，所以发布节奏开始由安全评估而非市场热度决定。对企业和个人来说，这意味着接下来的机会不在于「用上最新的模型」，而在于「在算力受限、合规收紧的环境里，把确定性的场景做深」。</p>
+      <div class="highlight">AI 竞赛的下半场，比的不是谁能跑得更快，而是谁更清楚什么时候该踩刹车。</div>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>打工人视角</div>
+      <div class="worker-tips"><div class="worker-tip"><div class="num">1</div><p>把「AI 会不会被限制」当作既定前提做规划：核心业务尽量跑在可替代的模型和算力上，别把关键流程绑死在单一供应商。</p></div><div class="worker-tip"><div class="num">2</div><p>安全不是给技术团队加活，是给自己省事：内部 AI 工具先做权限分级和数据脱敏，尤其是会接触客户资料的场景。</p></div><div class="worker-tip"><div class="num">3</div><p>关注融资与算力价格信号：CoreWeave 类资产被债券市场接受，意味着推理成本大概率继续下探，中长期预算可以按「单位价格下降」重算。</p></div><div class="worker-tip"><div class="num">4</div><p>教育类政策落地意味着需求侧在扩容：培训、教辅、校园工具的场景会有一波制度性机会，值得提前观察。</p></div></div>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <div class="footer">由 <span>小猪猪🐷</span> 自动整理 · 每日 09:00 更新</div>
+</div>
+</body>
+</html>
