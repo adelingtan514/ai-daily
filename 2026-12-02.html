@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日AI早知道 · 2026年12月2日</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: #0f0f13; color: #e8e8f0; min-height: 100vh; padding: 0 0 60px; }
+    .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 40px 20px 36px; text-align: center; border-bottom: 1px solid rgba(99,102,241,0.2); position: relative; overflow: hidden; }
+    .header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.15) 0%, transparent 70%); }
+    .header-badge { display: inline-block; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.4); color: #a5b4fc; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 100px; margin-bottom: 14px; text-transform: uppercase; }
+    .header h1 { font-size: clamp(22px, 5vw, 32px); font-weight: 700; color: #fff; letter-spacing: -0.02em; position: relative; }
+    .header h1 span { color: #818cf8; }
+    .header .date { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.4); position: relative; }
+    .container { max-width: 780px; margin: 0 auto; padding: 0 16px; }
+    .section-title { display: flex; align-items: center; gap: 10px; margin: 36px 0 16px; }
+    .section-title .icon { width: 32px; height: 32px; background: rgba(99,102,241,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .section-title h2 { font-size: 18px; font-weight: 700; color: #c7d2fe; letter-spacing: -0.01em; }
+    .section-title .count { margin-left: auto; font-size: 12px; color: rgba(255,255,255,0.3); }
+    .news-grid { display: flex; flex-direction: column; gap: 10px; }
+    .news-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 16px 18px; transition: border-color 0.2s, background 0.2s; }
+    .news-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(99,102,241,0.3); }
+    .news-card .meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .news-card .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.05em; }
+    .tag-hot { background: rgba(239,68,68,0.15); color: #fca5a5; }
+    .tag-tech { background: rgba(59,130,246,0.15); color: #93c5fd; }
+    .tag-gov { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+    .tag-biz { background: rgba(245,158,11,0.15); color: #fcd34d; }
+    .tag-med { background: rgba(168,85,247,0.15); color: #d8b4fe; }
+    .news-card .news-date { font-size: 11px; color: rgba(255,255,255,0.3); }
+    .news-card h3 { font-size: 15px; font-weight: 600; color: #f0f0ff; line-height: 1.5; margin-bottom: 6px; }
+    .news-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+    .news-card .source { margin-top: 8px; font-size: 11px; color: rgba(255,255,255,0.25); }
+    .news-card .source::before { content: '来源：'; }
+    .news-card .read-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 12px; color: #818cf8; text-decoration: none; border: 1px solid rgba(99,102,241,0.25); padding: 3px 10px; border-radius: 6px; transition: background 0.2s, border-color 0.2s; }
+    .news-card .read-more:hover { background: rgba(99,102,241,0.12); border-color: rgba(99,102,241,0.5); }
+    .news-card .read-more::after { content: ' →'; }
+    .insight-card { background: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(139,92,246,0.06) 100%); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 24px; position: relative; overflow: hidden; }
+    .insight-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%); pointer-events: none; }
+    .insight-topic { display: inline-flex; align-items: center; gap: 6px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; color: #a5b4fc; margin-bottom: 16px; }
+    .insight-card h3 { font-size: 17px; font-weight: 700; color: #e0e7ff; line-height: 1.5; margin-bottom: 20px; }
+    .insight-block { margin-bottom: 20px; }
+    .insight-block:last-child { margin-bottom: 0; }
+    .insight-block-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #a5b4fc; margin-bottom: 10px; letter-spacing: 0.02em; }
+    .insight-block-title .dot { width: 6px; height: 6px; border-radius: 50%; background: #818cf8; flex-shrink: 0; }
+    .insight-block ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .insight-block ul li { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; padding-left: 14px; position: relative; }
+    .insight-block ul li::before { content: '·'; position: absolute; left: 0; color: #6366f1; font-weight: 700; }
+    .insight-block p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+    .insight-block .highlight { background: rgba(99,102,241,0.1); border-left: 2px solid #6366f1; padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 10px; font-size: 13px; color: #c7d2fe; line-height: 1.7; font-style: italic; }
+    .worker-tips { display: flex; flex-direction: column; gap: 8px; }
+    .worker-tip { display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px; }
+    .worker-tip .num { width: 20px; height: 20px; background: rgba(99,102,241,0.2); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #a5b4fc; flex-shrink: 0; margin-top: 1px; }
+    .worker-tip p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+    .footer { text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: rgba(255,255,255,0.2); }
+    .footer span { color: rgba(99,102,241,0.6); }
+  </style>
+</head>
+<body>
+<div class="header">
+  <div class="header-badge">🤖 每日AI早知道</div>
+  <h1>每日AI早知道 · <span>2026</span></h1>
+  <div class="date">12月2日（周三）· 由小猪猪🐷整理</div>
+</div>
+<div class="container">
+  <div class="section-title">
+    <div class="icon">📰</div>
+    <h2>行业动态</h2>
+    <span class="count">8 条 · 最近 48 小时</span>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 模型</span>
+        <span class="news-date">2026-12-02</span>
+      </div>
+      <h3>阶跃星辰发布新一代旗舰基座模型 Step 5</h3>
+      <p>12月1日，阶跃星辰正式发布 Step 5，面向 AI 编程、软件工程与专业知识工作等智能体场景。Artificial Analysis 综合智能指数得分 40 分，在已知参数规模低于万亿的参评模型中位居全球第一；完成整套评测的输出 Token 总量较 Preview 减少约 38%，API 成本直降 36%。</p>
+      <div class="source">上证报/环球网</div>
+      <a class="read-more" href="https://finance.sina.cn/2026-12-01/detail-inkarnqa7456399.d.html" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 资讯</span>
+        <span class="news-date">2026-12-02</span>
+      </div>
+      <h3>Kimi K3.1 Pro 开放完整权重，成为全球参数规模最大开源模型</h3>
+      <p>月之暗面放出 Kimi K3.1 Pro 的完整模型权重，谁都能下载微调与私有化部署。其自研混合线性注意力机制让超长文本计算更省、超大模型训练更稳，被视为国产开源模型进入全球第一梯队的重要信号。</p>
+      <div class="source">今日头条「AI新知速递」</div>
+      <a class="read-more" href="https://www.toutiao.com/a7714282611979551266" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-hot">🔥 热点</span>
+        <span class="news-date">2026-12-02</span>
+      </div>
+      <h3>腾讯上线 AI 语音助手 Chatterfly，随口说的话自动整理成稿</h3>
+      <p>腾讯发布语音办公助手 Chatterfly：开启 Skills 后，口述内容可自动整理成会议纪要、工作汇报、编程提示词等，首批上线 6 个 Skill，支持语音直接提问、写稿、改文与中译英，已覆盖电脑和手机四个平台。</p>
+      <div class="source">腾讯研究院 AI 速递</div>
+      <a class="read-more" href="https://www.sohu.com/a/1108527919_455313" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 资讯</span>
+        <span class="news-date">2026-12-02</span>
+      </div>
+      <h3>网易有道发布国内首个「AI 口语分级」标准</h3>
+      <p>12月1日，网易有道推出国内首个 AI 口语分级标准，并发布基于该标准的首个成果「有道宝莉」。标准试图把口语练习从主观印象变成可量化、可对标的能力等级，为 AI 语言学习产品的评测与督学提供统一刻度。</p>
+      <div class="source">网易科技</div>
+      <a class="read-more" href="https://www.163.com/tech/article/KG0LSV5R00097U7T.html" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 产品</span>
+        <span class="news-date">2026-12-02</span>
+      </div>
+      <h3>火山引擎发布豆包语音合成模型 Seed TTS 3.0</h3>
+      <p>12月1日 AI 日报显示，火山引擎推出豆包语音合成模型 Seed TTS3.0，在音色自然度、情感表达与多语言能力上继续迭代，进一步压低实时语音交互的接入门槛，利好客服、有声内容与智能硬件场景。</p>
+      <div class="source">腾讯新闻 AI 日报</div>
+      <a class="read-more" href="https://news.qq.com/rain/a/20261201A0BGLH00" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 资讯</span>
+        <span class="news-date">2026-12-02</span>
+      </div>
+      <h3>OpenAI 现金消耗预计 450 亿美元，明年营收目标 1050 亿</h3>
+      <p>华尔街见闻援引信息称，OpenAI 因与 Anthropic 的激烈竞争，芯片与数据中心投入巨大，今年现金消耗预计达 450 亿美元，明年还将再消耗约 400 亿；同时新一轮融资目标与估值双双下调，行业从追逐模型能力转向审查现金消耗与治理权。</p>
+      <div class="source">华尔街见闻</div>
+      <a class="read-more" href="https://news.qq.com/rain/a/20261202A04TXR00" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 资讯</span>
+        <span class="news-date">2026-12-02</span>
+      </div>
+      <h3>贝恩资本警告：AI 黑客倒逼企业放弃「降本增效」</h3>
+      <p>贝恩资本管理合伙人称，AI 驱动的黑客攻击已出现「远程把超市冰箱加热到 80 度」等极端破坏，供应链冲击频率从每 12 年一次压缩至每 3 年一次，企业被迫从效率至上转向重建系统冗余，网络安全成为私募股权下一个长期大机会。</p>
+      <div class="source">华尔街见闻</div>
+      <a class="read-more" href="https://news.qq.com/rain/a/20261202A04TXR00" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 资讯</span>
+        <span class="news-date">2026-12-02</span>
+      </div>
+      <h3>英伟达回应 TPU 竞争：Blackwell/Rubin 需求约 5000 亿美元</h3>
+      <p>英伟达 CFO 在瑞银技术与 AI 大会上表示，今明两年 Blackwell 及 Rubin 系统需求约 5000 亿美元，与 OpenAI 是十年以上合作关系；面对谷歌 TPU 扩产（大摩上调 2027 年产量预测至 500 万块），她强调 CUDA 的前后向兼容是独特壁垒。</p>
+      <div class="source">第一财经</div>
+      <a class="read-more" href="https://www.toutiao.com/w/1850455413203976/" target="_blank">查看原文</a>
+    </div></div>
+  <div class="section-title">
+    <div class="icon">💡</div>
+    <h2>今日洞察</h2>
+  </div>
+  <div class="insight-card">
+    <div class="insight-topic">🎯 今日话题</div>
+    <h3>模型不再只比「聪明」：效率、成本与开源权重成了新战场</h3>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>事实</div>
+      <ul><li>阶跃 Step 5 智能指数从 29 分跳到 40 分，但更亮眼的是输出 Token 减少约 38%、API 成本直降 36%——能力提升的同时单位任务成本在下降。</li><li>Kimi K3.1 Pro 放出完整权重，把「全球最大开源模型」的标签抢到国产一侧，混合线性注意力等技术让超长文本与超大模型训练更省。</li><li>OpenAI 今年现金消耗约 450 亿美元、明年再烧近 400 亿，同时融资目标与估值下调；Anthropic 把下一代模型预训练推迟至少六周。</li><li>英伟达用十年 CUDA 兼容性回应 TPU 扩产，说明算力竞争的护城河正在从「买到多少卡」转向「用得多便宜、多稳定」。</li></ul>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>观点</div>
+      <p>前两年行业比的是谁的模型更聪明，现在战场悄悄换成了三条线：一是效率，同等任务用更少的 Token 等于直接给客户降价；二是成本结构，头部实验室纷纷控制烧钱节奏，说明资本已经不相信「无限投入换无限能力」；三是开放权重，Kimi 把最大开源模型的旗子插在中国，意味着闭源厂商要同时应对性能和价格的双向下压。对普通团队来说，最现实的变化不是再去追最贵的旗舰 API，而是把任务拆细、按场景挑模型——便宜的模型加好的工程，往往比单一旗舰更划算。</p>
+      <div class="highlight">模型比的不再是谁更聪明，而是谁更舍得替你省钱。</div>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>打工人视角</div>
+      <div class="worker-tips"><div class="worker-tip"><div class="num">1</div><p>别默认「旗舰模型打天下」：把工作流按难度分层，简单任务走小模型或开源权重，难任务才调旗舰，成本能降一大截。</p></div><div class="worker-tip"><div class="num">2</div><p>关注 Token 效率而不只是单价：长文档用混合注意力类模型或先做摘要再喂上下文，能省掉大量重复输入。</p></div><div class="worker-tip"><div class="num">3</div><p>给关键流程留冗余：AI 攻击与供应链中断频率在上升，账号密钥、变更管理和应急回滚清单值得这一周就补一遍。</p></div><div class="worker-tip"><div class="num">4</div><p>把口头想法变成稿子：试试语音助手类工具做会议纪要和初稿，省下的时间用在判断和改稿上。</p></div></div>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <div class="footer">由 <span>小猪猪🐷</span> 自动整理 · 每日 09:00 更新</div>
+</div>
+</body>
+</html>
