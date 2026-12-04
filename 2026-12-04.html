@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日AI早知道 · 2026年12月4日</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: #0f0f13; color: #e8e8f0; min-height: 100vh; padding: 0 0 60px; }
+    .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 40px 20px 36px; text-align: center; border-bottom: 1px solid rgba(99,102,241,0.2); position: relative; overflow: hidden; }
+    .header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.15) 0%, transparent 70%); }
+    .header-badge { display: inline-block; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.4); color: #a5b4fc; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 100px; margin-bottom: 14px; text-transform: uppercase; }
+    .header h1 { font-size: clamp(22px, 5vw, 32px); font-weight: 700; color: #fff; letter-spacing: -0.02em; position: relative; }
+    .header h1 span { color: #818cf8; }
+    .header .date { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.4); position: relative; }
+    .container { max-width: 780px; margin: 0 auto; padding: 0 16px; }
+    .section-title { display: flex; align-items: center; gap: 10px; margin: 36px 0 16px; }
+    .section-title .icon { width: 32px; height: 32px; background: rgba(99,102,241,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .section-title h2 { font-size: 18px; font-weight: 700; color: #c7d2fe; letter-spacing: -0.01em; }
+    .section-title .count { margin-left: auto; font-size: 12px; color: rgba(255,255,255,0.3); }
+    .news-grid { display: flex; flex-direction: column; gap: 10px; }
+    .news-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 16px 18px; transition: border-color 0.2s, background 0.2s; }
+    .news-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(99,102,241,0.3); }
+    .news-card .meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .news-card .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.05em; }
+    .tag-hot { background: rgba(239,68,68,0.15); color: #fca5a5; }
+    .tag-tech { background: rgba(59,130,246,0.15); color: #93c5fd; }
+    .tag-gov { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+    .tag-biz { background: rgba(245,158,11,0.15); color: #fcd34d; }
+    .tag-med { background: rgba(168,85,247,0.15); color: #d8b4fe; }
+    .news-card .news-date { font-size: 11px; color: rgba(255,255,255,0.3); }
+    .news-card h3 { font-size: 15px; font-weight: 600; color: #f0f0ff; line-height: 1.5; margin-bottom: 6px; }
+    .news-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+    .news-card .source { margin-top: 8px; font-size: 11px; color: rgba(255,255,255,0.25); }
+    .news-card .source::before { content: '来源：'; }
+    .news-card .read-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 12px; color: #818cf8; text-decoration: none; border: 1px solid rgba(99,102,241,0.25); padding: 3px 10px; border-radius: 6px; transition: background 0.2s, border-color 0.2s; }
+    .news-card .read-more:hover { background: rgba(99,102,241,0.12); border-color: rgba(99,102,241,0.5); }
+    .news-card .read-more::after { content: ' →'; }
+    .insight-card { background: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(139,92,246,0.06) 100%); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 24px; position: relative; overflow: hidden; }
+    .insight-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%); pointer-events: none; }
+    .insight-topic { display: inline-flex; align-items: center; gap: 6px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; color: #a5b4fc; margin-bottom: 16px; }
+    .insight-card h3 { font-size: 17px; font-weight: 700; color: #e0e7ff; line-height: 1.5; margin-bottom: 20px; }
+    .insight-block { margin-bottom: 20px; }
+    .insight-block:last-child { margin-bottom: 0; }
+    .insight-block-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #a5b4fc; margin-bottom: 10px; letter-spacing: 0.02em; }
+    .insight-block-title .dot { width: 6px; height: 6px; border-radius: 50%; background: #818cf8; flex-shrink: 0; }
+    .insight-block ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .insight-block ul li { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; padding-left: 14px; position: relative; }
+    .insight-block ul li::before { content: '·'; position: absolute; left: 0; color: #6366f1; font-weight: 700; }
+    .insight-block p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+    .insight-block .highlight { background: rgba(99,102,241,0.1); border-left: 2px solid #6366f1; padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 10px; font-size: 13px; color: #c7d2fe; line-height: 1.7; font-style: italic; }
+    .worker-tips { display: flex; flex-direction: column; gap: 8px; }
+    .worker-tip { display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px; }
+    .worker-tip .num { width: 20px; height: 20px; background: rgba(99,102,241,0.2); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #a5b4fc; flex-shrink: 0; margin-top: 1px; }
+    .worker-tip p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+    .footer { text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: rgba(255,255,255,0.2); }
+    .footer span { color: rgba(99,102,241,0.6); }
+  </style>
+</head>
+<body>
+<div class="header">
+  <div class="header-badge">🤖 每日AI早知道</div>
+  <h1>每日AI早知道 · <span>2026</span></h1>
+  <div class="date">12月4日（周五）· 由小猪猪🐷整理</div>
+</div>
+<div class="container">
+  <div class="section-title">
+    <div class="icon">📰</div>
+    <h2>行业动态</h2>
+    <span class="count">8 条 · 最近 48 小时</span>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 资讯</span>
+        <span class="news-date">2026-12-04</span>
+      </div>
+      <h3>欧盟《人工智能法案》两项关键规定正式生效</h3>
+      <p>欧盟AI法案的通用模型义务与治理条款进入实施阶段，对进入欧洲市场的高风险系统与通用大模型提出透明度、风险评估与合规文档要求，出海企业需提前对标。</p>
+      <div class="source">澎湃新闻</div>
+      <a class="read-more" href="https://www.thepaper.cn/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-gov">🏛 政策</span>
+        <span class="news-date">2026-12-04</span>
+      </div>
+      <h3>2026人工智能合作与治理国际论坛在香港举行</h3>
+      <p>论坛聚焦全球AI治理规则衔接与跨境协作，多个经济体代表讨论安全评估、标准互认与开源模型治理，释放“治理先行、合作优先”的信号。</p>
+      <div class="source">中国新闻网</div>
+      <a class="read-more" href="https://www.chinanews.com.cn/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 资讯</span>
+        <span class="news-date">2026-12-04</span>
+      </div>
+      <h3>央行：进一步完善人工智能企业融资支持体系</h3>
+      <p>央行与IMF共同举办会议，聚焦AI对货币政策与金融稳定的影响；潘功胜表示将稳妥推进AI在金融领域应用，辅助货币政策分析、风险识别与金融监管。</p>
+      <div class="source">证券之星</div>
+      <a class="read-more" href="https://wap.stockstar.com/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 产业</span>
+        <span class="news-date">2026-12-04</span>
+      </div>
+      <h3>2026“人工智能+”产业生态大会在京举行</h3>
+      <p>会议围绕“人工智能+”纵深落地展开，多地披露行业应用标杆案例，AI与制造、物流、医疗、城市治理的结合从试点走向规模化复制。</p>
+      <div class="source">新浪网</div>
+      <a class="read-more" href="https://news.sina.com.cn/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 资讯</span>
+        <span class="news-date">2026-12-04</span>
+      </div>
+      <h3>宇树王兴兴：OpenAI 并未放弃机器人而是技术收敛</h3>
+      <p>王兴兴认为物理AI底层没有跨不过的门槛，人形机器人正从演示阶段走向工程收敛，核心瓶颈在数据与泛化能力，而非单一模型能力。</p>
+      <div class="source">新浪网</div>
+      <a class="read-more" href="https://news.sina.com.cn/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 资讯</span>
+        <span class="news-date">2026-12-04</span>
+      </div>
+      <h3>专家警示：AI龙头明年迎来“现实检验”，OpenAI万亿上市难度很大</h3>
+      <p>多位分析人士认为，2027年将是AI巨头兑现收入与利润的关键节点，估值高企之下资本开支能否转化为现金流，将决定下一轮行业洗牌格局。</p>
+      <div class="source">新浪网</div>
+      <a class="read-more" href="https://news.sina.com.cn/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 资讯</span>
+        <span class="news-date">2026-12-04</span>
+      </div>
+      <h3>贝壳AI房租定价系统入选2026年“人工智能+”应用案例</h3>
+      <p>房产领域AI定价从辅助工具变为核心决策系统，通过对海量挂牌与成交数据的建模实现动态定价，是垂直行业AI提效的典型样本。</p>
+      <div class="source">证券之星</div>
+      <a class="read-more" href="https://wap.stockstar.com/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 资讯</span>
+        <span class="news-date">2026-12-04</span>
+      </div>
+      <h3>从“十年磨一药”到“AI加速度”：生物医药创新模式之变</h3>
+      <p>AI在靶点发现、分子设计与临床方案优化中加速落地，研发周期与试错成本显著压缩，医药企业的组织方式与人才结构随之重构。</p>
+      <div class="source">新浪网</div>
+      <a class="read-more" href="https://news.sina.com.cn/" target="_blank">查看原文</a>
+    </div></div>
+  <div class="section-title">
+    <div class="icon">💡</div>
+    <h2>今日洞察</h2>
+  </div>
+  <div class="insight-card">
+    <div class="insight-topic">🎯 今日话题</div>
+    <h3>AI从“拼模型”转向“拼落地与治理”</h3>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>事实</div>
+      <ul><li>欧盟AI法案关键条款正式生效，合规成为进入欧洲市场的硬性入场券</li><li>央行与IMF同框讨论AI对金融稳定的影响，AI金融应用进入“监管同步”阶段</li><li>国内“人工智能+”从案例示范走向产业生态，垂直行业定价、医药研发等场景规模复制</li><li>投资人开始用收入与现金流检验AI巨头，估值故事要让位于经营实绩</li></ul>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>观点</div>
+      <p>今天这组新闻的共同底色很清楚：AI的叙事重心已经从“谁的模型更强”转向“谁能在真实业务里跑通并合规”。欧洲用立法划出边界，中国用“人工智能+”划出落地路径，金融监管选择“边用边看、同步建规则”。对企业而言，2027年的竞争将不再由参数和榜单决定，而由三件事决定：场景选择是否足够具体、数据与工程能力是否足够扎实、合规与治理是否从一开始就被设计进系统。对个人来说，能被AI替代的从来不是岗位，而是那些不定义问题、只搬运流程的工作方式。</p>
+      <div class="highlight">模型是入场券，落地是分水岭，治理是通行证。</div>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>打工人视角</div>
+      <div class="worker-tips"><div class="worker-tip"><div class="num">1</div><p>把你手上的一项高频工作拆成“输入-判断-输出”三步，先让AI接住可标准化的那两步，你专注判断那一步</p></div><div class="worker-tip"><div class="num">2</div><p>关注本行业最新的AI合规要求（数据、透明度、留痕），提前把合规动作写进流程，别等被要求时再补</p></div><div class="worker-tip"><div class="num">3</div><p>别只收集工具，选一个真实业务指标（如响应时长、转化率）做两周对照实验，用数据说话</p></div></div>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <div class="footer">由 <span>小猪猪🐷</span> 自动整理 · 每日 09:00 更新</div>
+</div>
+</body>
+</html>
