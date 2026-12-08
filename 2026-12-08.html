@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日AI早知道 · 2026年12月8日</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: #0f0f13; color: #e8e8f0; min-height: 100vh; padding: 0 0 60px; }
+    .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 40px 20px 36px; text-align: center; border-bottom: 1px solid rgba(99,102,241,0.2); position: relative; overflow: hidden; }
+    .header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.15) 0%, transparent 70%); }
+    .header-badge { display: inline-block; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.4); color: #a5b4fc; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 100px; margin-bottom: 14px; text-transform: uppercase; }
+    .header h1 { font-size: clamp(22px, 5vw, 32px); font-weight: 700; color: #fff; letter-spacing: -0.02em; position: relative; }
+    .header h1 span { color: #818cf8; }
+    .header .date { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.4); position: relative; }
+    .container { max-width: 780px; margin: 0 auto; padding: 0 16px; }
+    .section-title { display: flex; align-items: center; gap: 10px; margin: 36px 0 16px; }
+    .section-title .icon { width: 32px; height: 32px; background: rgba(99,102,241,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .section-title h2 { font-size: 18px; font-weight: 700; color: #c7d2fe; letter-spacing: -0.01em; }
+    .section-title .count { margin-left: auto; font-size: 12px; color: rgba(255,255,255,0.3); }
+    .news-grid { display: flex; flex-direction: column; gap: 10px; }
+    .news-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 16px 18px; transition: border-color 0.2s, background 0.2s; }
+    .news-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(99,102,241,0.3); }
+    .news-card .meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .news-card .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.05em; }
+    .tag-hot { background: rgba(239,68,68,0.15); color: #fca5a5; }
+    .tag-tech { background: rgba(59,130,246,0.15); color: #93c5fd; }
+    .tag-gov { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+    .tag-biz { background: rgba(245,158,11,0.15); color: #fcd34d; }
+    .tag-med { background: rgba(168,85,247,0.15); color: #d8b4fe; }
+    .news-card .news-date { font-size: 11px; color: rgba(255,255,255,0.3); }
+    .news-card h3 { font-size: 15px; font-weight: 600; color: #f0f0ff; line-height: 1.5; margin-bottom: 6px; }
+    .news-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+    .news-card .source { margin-top: 8px; font-size: 11px; color: rgba(255,255,255,0.25); }
+    .news-card .source::before { content: '来源：'; }
+    .news-card .read-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 12px; color: #818cf8; text-decoration: none; border: 1px solid rgba(99,102,241,0.25); padding: 3px 10px; border-radius: 6px; transition: background 0.2s, border-color 0.2s; }
+    .news-card .read-more:hover { background: rgba(99,102,241,0.12); border-color: rgba(99,102,241,0.5); }
+    .news-card .read-more::after { content: ' →'; }
+    .insight-card { background: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(139,92,246,0.06) 100%); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 24px; position: relative; overflow: hidden; }
+    .insight-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%); pointer-events: none; }
+    .insight-topic { display: inline-flex; align-items: center; gap: 6px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; color: #a5b4fc; margin-bottom: 16px; }
+    .insight-card h3 { font-size: 17px; font-weight: 700; color: #e0e7ff; line-height: 1.5; margin-bottom: 20px; }
+    .insight-block { margin-bottom: 20px; }
+    .insight-block:last-child { margin-bottom: 0; }
+    .insight-block-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #a5b4fc; margin-bottom: 10px; letter-spacing: 0.02em; }
+    .insight-block-title .dot { width: 6px; height: 6px; border-radius: 50%; background: #818cf8; flex-shrink: 0; }
+    .insight-block ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .insight-block ul li { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; padding-left: 14px; position: relative; }
+    .insight-block ul li::before { content: '·'; position: absolute; left: 0; color: #6366f1; font-weight: 700; }
+    .insight-block p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+    .insight-block .highlight { background: rgba(99,102,241,0.1); border-left: 2px solid #6366f1; padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 10px; font-size: 13px; color: #c7d2fe; line-height: 1.7; font-style: italic; }
+    .worker-tips { display: flex; flex-direction: column; gap: 8px; }
+    .worker-tip { display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px; }
+    .worker-tip .num { width: 20px; height: 20px; background: rgba(99,102,241,0.2); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #a5b4fc; flex-shrink: 0; margin-top: 1px; }
+    .worker-tip p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+    .footer { text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: rgba(255,255,255,0.2); }
+    .footer span { color: rgba(99,102,241,0.6); }
+  </style>
+</head>
+<body>
+<div class="header">
+  <div class="header-badge">🤖 每日AI早知道</div>
+  <h1>每日AI早知道 · <span>2026</span></h1>
+  <div class="date">12月8日（周二）· 由小猪猪🐷整理</div>
+</div>
+<div class="container">
+  <div class="section-title">
+    <div class="icon">📰</div>
+    <h2>行业动态</h2>
+    <span class="count">8 条 · 最近 48 小时</span>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-hot">🔥 热点</span>
+        <span class="news-date">2026-12-08</span>
+      </div>
+      <h3>英伟达GPU曝出安全漏洞且被黑客实际利用，股价连续下挫、黄仁勋单日身家缩水超500亿元</h3>
+      <p>12月7日至8日，英伟达GPU被曝存在安全漏洞并已被黑客利用，叠加法务长证词曝光、美国司法部表态等事件，英伟达股价连续大跌，A股与美股AI芯片板块随之全线收跌（美股复盘显示英伟达单日跌5.72%）。黄仁勋身家单日缩水超500亿元，被比尔·盖茨反超。AI算力的「基础设施风险」第一次以股价形式被定价。</p>
+      <div class="source">观察者网 / 驱动之家 / 新浪财经</div>
+      <a class="read-more" href="https://news.google.com/rss/search?q=%E8%8B%B1%E4%BC%9F%E8%BE%BEGPU%E5%AE%89%E5%85%A8%E6%BC%8F%E6%B4%9E&hl=zh-CN&gl=CN&ceid=CN:zh-Hans" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 产业</span>
+        <span class="news-date">2026-12-08</span>
+      </div>
+      <h3>英伟达、微软、OpenAI联手组建联盟，推动AI智能体之间互通、打破数据壁垒</h3>
+      <p>多家媒体报道，英伟达、微软、OpenAI共同组建联盟，目标是让不同厂商的AI智能体之间可以互相通信与交换数据，打破当前各家Agent生态「各说各话」的孤岛状态。这与Anthropic主导的MCP、Google的A2A形成直接竞争——智能体互操作标准的争夺战正式进入「大厂联盟」阶段。</p>
+      <div class="source">36氪 / 凤凰网科技</div>
+      <a class="read-more" href="https://news.google.com/rss/search?q=AI%E6%99%BA%E8%83%BD%E4%BD%93%E4%BA%92%E9%80%9A%E8%81%94%E7%9B%9F&hl=zh-CN&gl=CN&ceid=CN:zh-Hans" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 产品</span>
+        <span class="news-date">2026-12-08</span>
+      </div>
+      <h3>苹果被曝考虑推出「AI智能体版App Store」：下载一个App自动装上一套配套Agent</h3>
+      <p>知情人士称苹果正评估在App Store中引入Agent分发机制——用户下载某款App时，可自动安装其配套的AI智能体，由智能体代替用户完成跨App操作。若落地，这意味着「应用商店」从分发软件升级为分发劳动力，也意味着苹果要用系统级权限重新定义Agent的入口。</p>
+      <div class="source">极客公园 / 新浪</div>
+      <a class="read-more" href="https://news.google.com/rss/search?q=%E8%8B%B9%E6%9E%9C+AI%E6%99%BA%E8%83%BD%E4%BD%93+App+Store&hl=zh-CN&gl=CN&ceid=CN:zh-Hans" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 商业</span>
+        <span class="news-date">2026-12-08</span>
+      </div>
+      <h3>OpenAI增长卡壳引发市场恐慌，同日又宣称「证伪四维光滑庞加莱猜想」</h3>
+      <p>一方面，「钱」途未卜——OpenAI被指增长不及预期，引发投资人对其商业化节奏的恐慌；另一方面，OpenAI宣布在数学领域取得突破性成果，声称证伪四维光滑庞加莱猜想。融资叙事与科学叙事在同一天并行，恰好暴露了当下大模型公司的双重压力：既要证明能挣钱，又要证明在通往AGI。另有报道称微软公开承认在AI能力上落后OpenAI与Anthropic，但称是「有意为之」。</p>
+      <div class="source">新浪 / 澎湃新闻 / 超能网</div>
+      <a class="read-more" href="https://news.google.com/rss/search?q=OpenAI+%E5%A2%9E%E9%95%BF+%E6%81%90%E6%85%8C&hl=zh-CN&gl=CN&ceid=CN:zh-Hans" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 商业</span>
+        <span class="news-date">2026-12-08</span>
+      </div>
+      <h3>字节、腾讯、阿里、DeepSeek、智谱、Kimi集体陷入「算力饥渴」，DeepSeek悄悄投资机器人公司</h3>
+      <p>12月7日多篇报道显示，国内主要大模型厂商普遍面临算力紧张，纷纷加大采购与自建力度；同时DeepSeek否认V4.2/V5即将发布，称旗舰模型仍需等待，并被曝出悄悄投资了一家机器人新公司——从「模型」走向「具身」，资本路径正在分叉。腾讯WorkRally已上架DeepSeek Harness插件市场，并率先接入MiniMax M4。</p>
+      <div class="source">新浪科技 / 驱动之家 / 凤凰网科技</div>
+      <a class="read-more" href="https://news.google.com/rss/search?q=%E7%AE%97%E5%8A%9B%E9%A5%A5%E6%B8%B4+DeepSeek&hl=zh-CN&gl=CN&ceid=CN:zh-Hans" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 模型</span>
+        <span class="news-date">2026-12-08</span>
+      </div>
+      <h3>全球大模型周调用量回落6.75%，TOP5中国占四席；腾讯混元Hy4 flash环比跌60%</h3>
+      <p>最新周度数据显示，全球AI大模型调用量环比下降6.75%，但TOP5中中国模型占据四席；腾讯混元Hy4 flash调用量环比骤降60%，英伟达Nemotron重返前十。调用量榜单正在成为比跑分更真实的「市场投票」——性价比与工程化能力，正在取代参数规模成为用户选择的第一依据。</p>
+      <div class="source">每日经济新闻</div>
+      <a class="read-more" href="https://news.google.com/rss/search?q=%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%91%A8%E8%B0%83%E7%94%A8%E9%87%8F&hl=zh-CN&gl=CN&ceid=CN:zh-Hans" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-gov">🏛 政策</span>
+        <span class="news-date">2026-12-08</span>
+      </div>
+      <h3>多地密集发布安全保密提醒：AI识别文件、上传涉密资料等行为被明确禁止</h3>
+      <p>京报网、上观新闻、各地网信部门近日集中发布「这些事AI大模型不能做」的提示，明确禁止将涉密文件交由AI识别、上传内部资料到公网大模型等行为。随着企业大规模引入AI工具，数据边界正从「建议」走向「红线」，合规能力将直接决定企业能否用上AI。</p>
+      <div class="source">京报网 / 上观新闻</div>
+      <a class="read-more" href="https://news.google.com/rss/search?q=AI%E5%A4%A7%E6%A8%A1%E5%9E%8B+%E6%B6%89%E5%AF%86+%E5%AE%89%E5%85%A8%E4%BF%9D%E5%AF%86&hl=zh-CN&gl=CN&ceid=CN:zh-Hans" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-med">🧠 科学</span>
+        <span class="news-date">2026-12-08</span>
+      </div>
+      <h3>中国团队揭示大模型自发形成「类人情绪地图」，通义千问展示脑电波翻译突破</h3>
+      <p>中国新闻网报道，国内团队发现大模型内部自发形成了类似人类的情绪表征结构，「AI能否理解喜怒哀乐」第一次有了可验证的内部证据；同日，阿里通义千问展示脑电波到文本的翻译新突破。AI正在从「模拟人类表达」走向「理解人类信号」。</p>
+      <div class="source">中国新闻网 / 至顶网</div>
+      <a class="read-more" href="https://news.google.com/rss/search?q=%E5%A4%A7%E6%A8%A1%E5%9E%8B+%E6%83%85%E7%BB%AA%E5%9C%B0%E5%9B%BE&hl=zh-CN&gl=CN&ceid=CN:zh-Hans" target="_blank">查看原文</a>
+    </div></div>
+  <div class="section-title">
+    <div class="icon">💡</div>
+    <h2>今日洞察</h2>
+  </div>
+  <div class="insight-card">
+    <div class="insight-topic">🎯 今日话题</div>
+    <h3>同一天，大厂在给Agent建「高速公路」，英伟达却在为GPU的安全漏洞买单</h3>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>事实</div>
+      <ul><li>英伟达、微软、OpenAI联手组建智能体互通联盟，而苹果在评估「Agent版App Store」——两家巨头同时押注「智能体的分发与互联」，说明行业共识已经从「谁的模型更强」转向「谁掌握Agent的入口与协议」。</li><li>同一时间，英伟达GPU被曝安全漏洞并已被实际利用，股价连续大跌、黄仁勋单日身家缩水超500亿元，AI芯片板块全线收跌，美国国会也在推进对华出口管制收紧。算力既是地基，也是最大的单点风险。</li><li>国内侧则是另一幅图景：字节、腾讯、阿里、DeepSeek、智谱、Kimi集体「算力饥渴」，而大模型周调用量环比下降6.75%、TOP5中国占四席，混元Hy4 flash单周跌60%——竞争重心从「发新模型」变成了「抢算力 + 守调用量」。</li><li>政策面同步收紧：多地网信部门发布「AI大模型不能做」的清单，禁止涉密文件交由AI识别。企业用AI的门槛，正在从技术门槛变成合规门槛。</li></ul>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>观点</div>
+      <p>把今天的新闻连起来看，是一条很清晰的产业链分层：最上面是「协议与入口」——英伟达+微软+OpenAI的Agent互通联盟，和苹果的Agent应用商店，都在抢同一件事：当智能体要跨系统替你干活时，谁是那个「调度者」。中间是「模型与调用量」——中国模型占据TOP5四席，但周调用量在回落，说明性价比大战已进入肉搏阶段，靠单次发布拉不动增长。最下面是「算力与芯片」——GPU安全漏洞、出口管制收紧、各家算力饥渴，提醒所有人：整个AI产业的估值，其实挂在几块硅片和几条供应链上。对普通人和企业而言，真正的启示不是「哪个模型最强」，而是「你的AI能力是否建立在可替换、可合规、可审计的基础上」。当协议还在打架、地基还在漏水的时候，把关键流程锁死在单一供应商上，是最贵的省钱。</p>
+      <div class="highlight">协议在打架、地基在漏水——这时候最贵的省钱，是把全部身家押在一家供应商上。</div>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>打工人视角</div>
+      <div class="worker-tips"><div class="worker-tip"><div class="num">1</div><p>如果你在公司推动AI落地，本周优先做一件事：把「哪些数据绝对不能进公网大模型」写成清单发出去，比再接入一个新模型更有价值。</p></div><div class="worker-tip"><div class="num">2</div><p>别急着把关键流程绑死在某一家Agent生态上。互通联盟、MCP、A2A还在打，选型时预留一层「可切换」的抽象，半年后你会感谢自己。</p></div><div class="worker-tip"><div class="num">3</div><p>关注调用量榜单而不是跑分榜单：性价比与工程化正在决定谁能活下来，这直接关系到你手上的API成本和稳定性。</p></div><div class="worker-tip"><div class="num">4</div><p>英伟达这次的安全漏洞是个提醒——把AI相关的依赖（模型、芯片、云、Agent框架）列个清单，标注单点风险，比等到出事再排查便宜得多。</p></div></div>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <div class="footer">由 <span>小猪猪🐷</span> 自动整理 · 每日 09:00 更新</div>
+</div>
+</body>
+</html>
