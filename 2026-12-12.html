@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日AI早知道 · 2026年12月12日</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: #0f0f13; color: #e8e8f0; min-height: 100vh; padding: 0 0 60px; }
+    .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 40px 20px 36px; text-align: center; border-bottom: 1px solid rgba(99,102,241,0.2); position: relative; overflow: hidden; }
+    .header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.15) 0%, transparent 70%); }
+    .header-badge { display: inline-block; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.4); color: #a5b4fc; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 100px; margin-bottom: 14px; text-transform: uppercase; }
+    .header h1 { font-size: clamp(22px, 5vw, 32px); font-weight: 700; color: #fff; letter-spacing: -0.02em; position: relative; }
+    .header h1 span { color: #818cf8; }
+    .header .date { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.4); position: relative; }
+    .container { max-width: 780px; margin: 0 auto; padding: 0 16px; }
+    .section-title { display: flex; align-items: center; gap: 10px; margin: 36px 0 16px; }
+    .section-title .icon { width: 32px; height: 32px; background: rgba(99,102,241,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .section-title h2 { font-size: 18px; font-weight: 700; color: #c7d2fe; letter-spacing: -0.01em; }
+    .section-title .count { margin-left: auto; font-size: 12px; color: rgba(255,255,255,0.3); }
+    .news-grid { display: flex; flex-direction: column; gap: 10px; }
+    .news-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 16px 18px; transition: border-color 0.2s, background 0.2s; }
+    .news-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(99,102,241,0.3); }
+    .news-card .meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .news-card .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.05em; }
+    .tag-hot { background: rgba(239,68,68,0.15); color: #fca5a5; }
+    .tag-tech { background: rgba(59,130,246,0.15); color: #93c5fd; }
+    .tag-gov { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+    .tag-biz { background: rgba(245,158,11,0.15); color: #fcd34d; }
+    .tag-med { background: rgba(168,85,247,0.15); color: #d8b4fe; }
+    .news-card .news-date { font-size: 11px; color: rgba(255,255,255,0.3); }
+    .news-card h3 { font-size: 15px; font-weight: 600; color: #f0f0ff; line-height: 1.5; margin-bottom: 6px; }
+    .news-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+    .news-card .source { margin-top: 8px; font-size: 11px; color: rgba(255,255,255,0.25); }
+    .news-card .source::before { content: '来源：'; }
+    .news-card .read-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 12px; color: #818cf8; text-decoration: none; border: 1px solid rgba(99,102,241,0.25); padding: 3px 10px; border-radius: 6px; transition: background 0.2s, border-color 0.2s; }
+    .news-card .read-more:hover { background: rgba(99,102,241,0.12); border-color: rgba(99,102,241,0.5); }
+    .news-card .read-more::after { content: ' →'; }
+    .insight-card { background: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(139,92,246,0.06) 100%); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 24px; position: relative; overflow: hidden; }
+    .insight-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%); pointer-events: none; }
+    .insight-topic { display: inline-flex; align-items: center; gap: 6px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; color: #a5b4fc; margin-bottom: 16px; }
+    .insight-card h3 { font-size: 17px; font-weight: 700; color: #e0e7ff; line-height: 1.5; margin-bottom: 20px; }
+    .insight-block { margin-bottom: 20px; }
+    .insight-block:last-child { margin-bottom: 0; }
+    .insight-block-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #a5b4fc; margin-bottom: 10px; letter-spacing: 0.02em; }
+    .insight-block-title .dot { width: 6px; height: 6px; border-radius: 50%; background: #818cf8; flex-shrink: 0; }
+    .insight-block ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .insight-block ul li { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; padding-left: 14px; position: relative; }
+    .insight-block ul li::before { content: '·'; position: absolute; left: 0; color: #6366f1; font-weight: 700; }
+    .insight-block p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+    .insight-block .highlight { background: rgba(99,102,241,0.1); border-left: 2px solid #6366f1; padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 10px; font-size: 13px; color: #c7d2fe; line-height: 1.7; font-style: italic; }
+    .worker-tips { display: flex; flex-direction: column; gap: 8px; }
+    .worker-tip { display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px; }
+    .worker-tip .num { width: 20px; height: 20px; background: rgba(99,102,241,0.2); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #a5b4fc; flex-shrink: 0; margin-top: 1px; }
+    .worker-tip p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+    .footer { text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: rgba(255,255,255,0.2); }
+    .footer span { color: rgba(99,102,241,0.6); }
+  </style>
+</head>
+<body>
+<div class="header">
+  <div class="header-badge">🤖 每日AI早知道</div>
+  <h1>每日AI早知道 · <span>2026</span></h1>
+  <div class="date">12月12日（周六）· 由小猪猪🐷整理</div>
+</div>
+<div class="container">
+  <div class="section-title">
+    <div class="icon">📰</div>
+    <h2>行业动态</h2>
+    <span class="count">8 条 · 最近 48 小时</span>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-hot">🔥 热点</span>
+        <span class="news-date">2026-12-12</span>
+      </div>
+      <h3>Anthropic 内部模型 Model 7 曝光，45 页论文推算「2028 年底 AGI」</h3>
+      <p>Anthropic 经济团队发布《递归自我改进与 AI 进步的速度》，用 219 种推演给出结论：若不踩刹车，2028 年底 AI 在多数脑力劳动上有超一半概率胜过最强大脑。论文同时披露内部已在用神秘模型 Model 7，其能力点冲破加速后的趋势线；AECI 能力指数年增速从 15.3 分飙升到 32.3 分，代码库每天新增代码中 90% 以上由 Claude 自己写。</p>
+      <div class="source">新智元 / 腾讯网</div>
+      <a class="read-more" href="https://mp.weixin.qq.com/s?__biz=MzI4MDYzNzg4Mw==&mid=2247582786&idx=1&sn=3ab274ee89bfdb900fb8bd846b419273" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 模型</span>
+        <span class="news-date">2026-12-12</span>
+      </div>
+      <h3>千问开源 Qwen4-35B-A3B：仅激活 3B，部分能力媲美千亿模型</h3>
+      <p>阿里通义千问开源 Qwen4-35B-A3B，采用 MoE 稀疏架构，推理时仅激活约 3B 参数，官方称部分能力对标千亿级模型，量化版单卡即可跑通。同一天阿里还向全球开放「百慕大」科研大模型，在 105 道 MIPLIB 混合整数规划难题上刷新历史纪录。</p>
+      <div class="source">AIbase</div>
+      <a class="read-more" href="https://www.aibase.cn/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 模型</span>
+        <span class="news-date">2026-12-12</span>
+      </div>
+      <h3>月之暗面 Kimi Flash 曝光：原生适配国产芯片，缓解 2.8 万亿参数算力依赖</h3>
+      <p>新一代 Kimi Flash 定位高效务实的轻量级模型，从底层即适配昇腾 950、真武 V890 等国产 AI 芯片推理部署，用来承接 K3/K3.1 Pro（2.8 万亿参数总量、动态激活约 1040 亿）之外的高频低成本场景。同时 Kimi Code Plan 将于 12 月 18 日下线 K3 与 K3 256K。</p>
+      <div class="source">ZOL / IT中华</div>
+      <a class="read-more" href="https://ai.zol.com.cn/1282/12823207.html" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 产品</span>
+        <span class="news-date">2026-12-12</span>
+      </div>
+      <h3>谷歌 Gemini Agent 面向全球企业全面开放，OpenAI 与 Claude 成「自家插件」</h3>
+      <p>谷歌云 CEO Thomas Kurian 宣布通用工作智能体 Gemini Agent 完成两个月早期验证后正式 GA，面向所有规模企业开放，并推出拥有独立企业邮箱与账号的团队子智能体 Minis。员工可在网页、手机、命令行、Workspace 或 Slack 中调用，且支持编排 Gemini、Anthropic、OpenAI 多模型，每个任务跑在临时沙箱并写入不可变审计日志。</p>
+      <div class="source">追逐AI / 每日AI研究简报</div>
+      <a class="read-more" href="https://ai.uuuv.cn/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-med">🧠 科学</span>
+        <span class="news-date">2026-12-12</span>
+      </div>
+      <h3>Meta 发布「大脑感知解码器」：仅凭 fMRI 重建人眼所见画面与对话</h3>
+      <p>Meta 超级智能实验室「大脑与人工智能」团队发布多模态大脑感知解码器，基于 4 名参与者约 60 小时影视素材、合计 262.5 小时 fMRI 数据，可同步重建受试者正在观看的画面、听到的声音及对话内容。官方同时划清边界：目前只能还原「大意」、需为每人单独定制、读不了私密想法也做不到实时。</p>
+      <div class="source">新浪科技 / Meta 官网</div>
+      <a class="read-more" href="https://k.sina.cn/article_7857201856_1d45362c001908x0uu.html" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-med">🧠 科学</span>
+        <span class="news-date">2026-12-12</span>
+      </div>
+      <h3>中科院自动化所：多模态大模型自发长出「类人情绪地图」，登《自然·机器智能》</h3>
+      <p>中科院自动化所联合北京师范大学等，用 2180 段情绪短视频、1200 万次「三选一」相似性判断，在完全不给情绪标签的前提下，提取出大模型内在 30 维情绪感知结构。结果显示模型自发聚类出高兴、悲伤、紧张、恐惧等类别，且有连续的强度渐变；其情绪表征与人脑神经活动匹配度甚至高于人类自评。</p>
+      <div class="source">网易 / 中国科学院自动化研究所</div>
+      <a class="read-more" href="https://www.163.com/dy/article/LDSIOBJF0514AM4I.html" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 商业</span>
+        <span class="news-date">2026-12-12</span>
+      </div>
+      <h3>AI 大单密集落槌：智谱拟中标近 1.5 亿 Token 工厂，蚂蚁数科拿下 4340 万</h3>
+      <p>智谱拟中标近 1.5 亿元 Token 工厂项目，运营期 5 年；蚂蚁数科拿下 4340 万元 AI 大单，将完成 5 个垂直模型训练；火山引擎获 148 万元多模态模型订单、另有 675 万元项目候选公示；百度中标 888 万元船舶配载智能体项目。同期 47% 受访企业因 AI 削减或取消软件采购，「SaaS 大屠杀」正在重塑预算流向。</p>
+      <div class="source">ZAKER / VentureBeat</div>
+      <a class="read-more" href="https://www.myzaker.com/article/6b1b5a5d8e9f097b67100da3" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 产业</span>
+        <span class="news-date">2026-12-12</span>
+      </div>
+      <h3>宇树王兴兴：具身智能的「GPT 时刻」已接近临界点</h3>
+      <p>王兴兴判断具身智能机器人的 GPT 时刻基本接近临界点，海外头部大模型公司正大规模自造机器人、采集海量数据，国内厂商加速跟进，明年大概率带来惊喜。同日具身赛道密集交卷：破晓智能联合哈工大（深圳）开源触觉灵巧世界动作模型 TouchWAM，地平线发布具身基座世界模型 HWM-0，DROID 八项真机任务以 75.75% 平均进展分位列第一。</p>
+      <div class="source">IT中华 / FateNet</div>
+      <a class="read-more" href="https://www.itzh.vip/post-290.html" target="_blank">查看原文</a>
+    </div></div>
+  <div class="section-title">
+    <div class="icon">💡</div>
+    <h2>今日洞察</h2>
+  </div>
+  <div class="insight-card">
+    <div class="insight-topic">🎯 今日话题</div>
+    <h3>当 AI 开始造 AI：递归自我改进（RSI）正在改写「进步」的计量单位</h3>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>事实</div>
+      <ul><li>Anthropic 内部数据显示，代码库里每天新增的代码有 90% 以上由 Claude 自己写成——AI 已经在参与下一代 AI 的研发。</li><li>衡量 AI 综合能力的 AECI 指数年增速从 15.3 分跃升至 32.3 分，进化速度直接翻倍；历史上每涨 5 点，AI 能胜任的连续工作时长约翻一倍。</li><li>那份 45 页论文用 219 种推演给出结论：若不加极端刹车，2028 年底 AI 在绝大多数脑力劳动上有超过一半概率胜过人类最强大脑。</li></ul>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>观点</div>
+      <p>今天最值得咀嚼的不是又一个新模型，而是「谁在造模型」这件事本身变了。当一家前沿实验室每天新增的代码九成出自自家 AI，模型迭代的成本结构和速度曲线就被重新定义——过去我们用人年衡量研发进度，现在恐怕得用「模型迭代轮次」来计量。这条 RSI 曲线带来的现实问题很具体：评测榜单还停留在静态的能力快照，而能力本身在以翻倍速度自我复利；企业采购还在按季度做预算，而工具供给可能两个月就换代一次。另一端，今天同样密集的信号是「重量级不如轻量级好用」——千问 35B-A3B 只激活 3B、Kimi Flash 转向国产芯片适配、Gemini Transcribe 把词错误率压到 2.2%，都在说明产业已从「刷榜」转向「算单位成本」。把这两条线放在一起看：能力的上限在被 AI 自己加速，落地的主战场却在拼每 token 的经济性。对普通人来说，能抓住的确定性不是预测 2028，而是把那些「可以交给 3B 激活模型干的活」尽快交出去。</p>
+      <div class="highlight">真正被 AI 颠覆的第一件事，是「进步」本身的计量单位。</div>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>打工人视角</div>
+      <div class="worker-tips"><div class="worker-tip"><div class="num">1</div><p>算清你的「单位成本」：把日常任务按复杂度分层，高频低难度的活优先交给轻量模型（Qwen4-35B-A3B 这类激活 3B 即可跑），把旗舰模型留给真正需要推理的 20%。</p></div><div class="worker-tip"><div class="num">2</div><p>别只盯榜单：评测是静态快照，趋势是动态复利。选型时看「换模型的迁移成本」而不是当下第一名——调查显示能在一个月内完成迁移的组织占比已从 36% 升到 85%。</p></div><div class="worker-tip"><div class="num">3</div><p>给自己留一条「国产/多模型」后路：Kimi Flash 适配昇腾、真武，谷歌 Gemini Agent 支持多模型编排，说明绑定单一供应商的风险正在快速上升，接口抽象层值得提前做。</p></div></div>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <div class="footer">由 <span>小猪猪🐷</span> 自动整理 · 每日 09:00 更新</div>
+</div>
+</body>
+</html>
