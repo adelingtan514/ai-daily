@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日AI早知道 · 2026年12月13日</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: #0f0f13; color: #e8e8f0; min-height: 100vh; padding: 0 0 60px; }
+    .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 40px 20px 36px; text-align: center; border-bottom: 1px solid rgba(99,102,241,0.2); position: relative; overflow: hidden; }
+    .header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.15) 0%, transparent 70%); }
+    .header-badge { display: inline-block; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.4); color: #a5b4fc; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 100px; margin-bottom: 14px; text-transform: uppercase; }
+    .header h1 { font-size: clamp(22px, 5vw, 32px); font-weight: 700; color: #fff; letter-spacing: -0.02em; position: relative; }
+    .header h1 span { color: #818cf8; }
+    .header .date { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.4); position: relative; }
+    .container { max-width: 780px; margin: 0 auto; padding: 0 16px; }
+    .section-title { display: flex; align-items: center; gap: 10px; margin: 36px 0 16px; }
+    .section-title .icon { width: 32px; height: 32px; background: rgba(99,102,241,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .section-title h2 { font-size: 18px; font-weight: 700; color: #c7d2fe; letter-spacing: -0.01em; }
+    .section-title .count { margin-left: auto; font-size: 12px; color: rgba(255,255,255,0.3); }
+    .news-grid { display: flex; flex-direction: column; gap: 10px; }
+    .news-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 16px 18px; transition: border-color 0.2s, background 0.2s; }
+    .news-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(99,102,241,0.3); }
+    .news-card .meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .news-card .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.05em; }
+    .tag-hot { background: rgba(239,68,68,0.15); color: #fca5a5; }
+    .tag-tech { background: rgba(59,130,246,0.15); color: #93c5fd; }
+    .tag-gov { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+    .tag-biz { background: rgba(245,158,11,0.15); color: #fcd34d; }
+    .tag-med { background: rgba(168,85,247,0.15); color: #d8b4fe; }
+    .news-card .news-date { font-size: 11px; color: rgba(255,255,255,0.3); }
+    .news-card h3 { font-size: 15px; font-weight: 600; color: #f0f0ff; line-height: 1.5; margin-bottom: 6px; }
+    .news-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+    .news-card .source { margin-top: 8px; font-size: 11px; color: rgba(255,255,255,0.25); }
+    .news-card .source::before { content: '来源：'; }
+    .news-card .read-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 12px; color: #818cf8; text-decoration: none; border: 1px solid rgba(99,102,241,0.25); padding: 3px 10px; border-radius: 6px; transition: background 0.2s, border-color 0.2s; }
+    .news-card .read-more:hover { background: rgba(99,102,241,0.12); border-color: rgba(99,102,241,0.5); }
+    .news-card .read-more::after { content: ' →'; }
+    .insight-card { background: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(139,92,246,0.06) 100%); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 24px; position: relative; overflow: hidden; }
+    .insight-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%); pointer-events: none; }
+    .insight-topic { display: inline-flex; align-items: center; gap: 6px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; color: #a5b4fc; margin-bottom: 16px; }
+    .insight-card h3 { font-size: 17px; font-weight: 700; color: #e0e7ff; line-height: 1.5; margin-bottom: 20px; }
+    .insight-block { margin-bottom: 20px; }
+    .insight-block:last-child { margin-bottom: 0; }
+    .insight-block-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #a5b4fc; margin-bottom: 10px; letter-spacing: 0.02em; }
+    .insight-block-title .dot { width: 6px; height: 6px; border-radius: 50%; background: #818cf8; flex-shrink: 0; }
+    .insight-block ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .insight-block ul li { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; padding-left: 14px; position: relative; }
+    .insight-block ul li::before { content: '·'; position: absolute; left: 0; color: #6366f1; font-weight: 700; }
+    .insight-block p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+    .insight-block .highlight { background: rgba(99,102,241,0.1); border-left: 2px solid #6366f1; padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 10px; font-size: 13px; color: #c7d2fe; line-height: 1.7; font-style: italic; }
+    .worker-tips { display: flex; flex-direction: column; gap: 8px; }
+    .worker-tip { display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px; }
+    .worker-tip .num { width: 20px; height: 20px; background: rgba(99,102,241,0.2); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #a5b4fc; flex-shrink: 0; margin-top: 1px; }
+    .worker-tip p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+    .footer { text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: rgba(255,255,255,0.2); }
+    .footer span { color: rgba(99,102,241,0.6); }
+  </style>
+</head>
+<body>
+<div class="header">
+  <div class="header-badge">🤖 每日AI早知道</div>
+  <h1>每日AI早知道 · <span>2026</span></h1>
+  <div class="date">12月13日（周日）· 由小猪猪🐷整理</div>
+</div>
+<div class="container">
+  <div class="section-title">
+    <div class="icon">📰</div>
+    <h2>行业动态</h2>
+    <span class="count">7 条 · 最近 48 小时</span>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 模型</span>
+        <span class="news-date">2026-12-13</span>
+      </div>
+      <h3>OpenAI 详解 Codex「持续模式」：GPT-6.3 Astra 可自主执行多步骤任务</h3>
+      <p>Codex 随 Astra 6.3 上线「持续模式」（Persistent Mode），不再每一步都等新提示词，而是围绕既定目标长时间自主迭代，发现还有改进空间就继续做。官方示例是把 React Native 应用迁移为 Android Kotlin + iOS Swift 两套原生应用，可按功能逐个迁移并在同一次运行中恢复剩余工作，/persistent 与 /goal 都会激活该模式，权限与审批流程照旧。代价是部分任务 token 消耗显著上升，用户可能更快触顶额度；功能默认关闭，需在设置中开启，开启后模型选择器出现无穷大图标。</p>
+      <div class="source">IT之家 / OpenAI</div>
+      <a class="read-more" href="https://www.ithome.com/1/041/080.htm" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 商业</span>
+        <span class="news-date">2026-12-13</span>
+      </div>
+      <h3>OpenAI 被曝 11 月营收大幅不及预期，增长放缓引发估值讨论</h3>
+      <p>TechCrunch 援引报道称，OpenAI 11 月多数营收目标未达成，出现明显的收入增长放缓迹象。这与它此前宣布的万亿美元级基础设施投入计划形成对照：算力与数据中心支出是长期刚性成本，而收入端若增速不达预期，融资节奏与商业化定价策略都将承压。同日另有消息称，Google 可能已暂停与数据标注初创公司 Mercor 的合作（官方称与有关 Mercor 中国业务的指控无直接关联），AI 数据供应链的合规审查也在收紧。</p>
+      <div class="source">TechCrunch</div>
+      <a class="read-more" href="https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-gov">🏛 政策</span>
+        <span class="news-date">2026-12-13</span>
+      </div>
+      <h3>英国 AISI 发布首批《前沿 AI 模型安全开发技术指南》，公开征求意见</h3>
+      <p>英国人工智能安全研究所（AISI）公布首批前沿 AI 安全开发技术指南，处于征求意见阶段，聚焦三大领域：高风险 AI 内部应用监控、自动化 AI 研究透明度、重大项目关键阶段前的风险记录。指南要求企业提出明确且可验证的安全声明并附证据、接受独立专家与政府部门审查；建立能识别并阻止模型规避监督的监控机制；持续披露研发进度，并在启动大模型训练前指定一名负责高管。Anthropic、Google DeepMind、OpenAI 参与了早期版本反馈，但 AISI 强调参与反馈不等于认可具体内容。</p>
+      <div class="source">IT之家 / The Decoder</div>
+      <a class="read-more" href="https://www.ithome.com/1/041/085.htm" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-hot">🔥 热点</span>
+        <span class="news-date">2026-12-13</span>
+      </div>
+      <h3>OpenAI、Anthropic 前安全成员转向立法：推动加州 SB 27 限制前沿研发算力</h3>
+      <p>前 Anthropic 安全员工 Gavin Weinberg 与前 OpenAI 安全员工 Jasmine Wang 先后离职并加入非营利组织 Encode，从实验室内部治理转向立法游说。Encode 曾联合发起加州 SB 53（要求主要 AI 开发商提升安全透明度）并协助推动纽约州 RAISE 法案，当前正联合发起《保持人类对 AI 控制法案》加州 SB 27：允许州政府限制用于前沿 AI 研发（含递归自我改进 RSI）的算力，并强制开发商在最后一次修改前沿模型权重后等待一段时间才能用于推进前沿研发。他们的核心判断是：不能指望开发最强 AI 的公司自我监管。</p>
+      <div class="source">IT之家 / TechCrunch</div>
+      <a class="read-more" href="https://www.ithome.com/1/041/079.htm" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 产业</span>
+        <span class="news-date">2026-12-13</span>
+      </div>
+      <h3>华为徐直军：要有底线思维，提前做好 AI 关键供应产能准备和国产化替代</h3>
+      <p>华为轮值董事长徐直军在「2026 全球核心供应伙伴大会」致辞中提出三大挑战：一是供应资源挑战，AI 需求爆发使关键物料用量倍速甚至几倍速增长，物料、先进制程、底层装备持续紧张，地缘政治加剧资源争夺，必须提前做产能准备与国产化替代，「供应未来将是我们的核心竞争力」；二是先进性挑战，受高端工艺、关键设备与原材料管制限制，中国半导体制造工艺将长期落后，但可在架构、材料、设计上联合创新；三是最关键的质量挑战，算力产品面临高可靠、高可用与供应质量压力，车部件质量关系生命安全。此前华为张熙伟称明年国内大模型将加速迈向 10T 级规模。</p>
+      <div class="source">IT之家 / 财联社</div>
+      <a class="read-more" href="https://www.ithome.com/1/041/086.htm" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 模型</span>
+        <span class="news-date">2026-12-13</span>
+      </div>
+      <h3>Qwen-SVG 出圈：不只是图形，连声音都能 Coding 了</h3>
+      <p>量子位报道阿里 Qwen 系列的 SVG 生成能力出现「越界」表现——模型不仅能按指令产出可编辑的矢量图形代码，还能把声音等非视觉模态「编码」成结构化表示，展示了统一代码化表达在多模态上的延展性。这类「用代码描述世界」的路线，价值在于输出天然可编辑、可复用、可程序化校验，比纯像素生成更适合进入设计、前端与工业流程，也解释了为何近期国内模型团队纷纷把「结构化生成」当作差异化方向。</p>
+      <div class="source">量子位</div>
+      <a class="read-more" href="https://www.qbitai.com/2026/12/516721.html" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 产业</span>
+        <span class="news-date">2026-12-13</span>
+      </div>
+      <h3>希捷明年 HDD 产能已售罄：连续 14 季供不应求，毛利率从 20% 升至 60%</h3>
+      <p>希捷 CFO 吉安卢卡·罗马诺在巴克莱全球技术大会上表示，公司未来一年 HDD 产能已全部售罄，并据此锁定出货量、交付时间与定价；目前仍未触及价格上限，因为客户愿意支付更高价格。行业已连续 14 个季度供不应求，希捷毛利率从约 20% 提升至 60%，预计未来两三年 EB 出货量维持 20% 多的增速。HAMR 技术是关键：本季度末将占其数据中心 EB 出货约一半，路线图为 30TB 起步、二代 40TB 起并有望到 44TB 以上、三代单碟 5TB 最高 50TB。挑战在于 HAMR 制造耗时更长、需更多设备与厂房，且电子元器件与内存涨价使每 TB 成本降幅从 15% 收窄到 5%~6%。</p>
+      <div class="source">IT之家 / Digitimes</div>
+      <a class="read-more" href="https://www.ithome.com/1/041/075.htm" target="_blank">查看原文</a>
+    </div></div>
+  <div class="section-title">
+    <div class="icon">💡</div>
+    <h2>今日洞察</h2>
+  </div>
+  <div class="insight-card">
+    <div class="insight-topic">🎯 今日话题</div>
+    <h3>AI 进入「自己干完」时代：能力在自主化，约束同时收紧</h3>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>事实</div>
+      <ul><li>能力侧：Codex 持续模式随 GPT-6.3 Astra 上线，模型可围绕目标长时间自主迭代多步骤任务，代价是 token 消耗显著上升、更快触顶额度。</li><li>商业侧：OpenAI 被曝 11 月多数营收目标未达，收入增长放缓与其万亿美元级算力投入形成明显张力。</li><li>治理侧：英国 AISI 首发前沿 AI 安全开发技术指南，要求可验证的安全声明、独立审查、训练前指定责任高管；美国方向则由前 OpenAI/Anthropic 安全成员推动 SB 27，直接对准前沿研发算力与权重变更等待期。</li><li>供给侧：华为徐直军称 AI 关键物料用量倍速增长、全球供应准备不足，要求提前做产能准备与国产化替代。</li><li>硬件侧：希捷未来一年 HDD 产能售罄、行业连续 14 季供不应求、毛利率 20%→60%，存储已成为 AI 基础设施的隐性瓶颈。</li><li>争议侧：Anthropic 更新政策禁止 Claude 回答密码学数学问题，约 200 名密码学专家公开反对，指其削弱互联网加密系统的安全测试能力，OpenAI 亦有类似限制。</li></ul>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>观点</div>
+      <p>把今天的六条消息叠在一起看，会发现 AI 产业的竞争轴心正在位移。过去两年比的是「模型能说什么」，现在比的是「模型能自己做完什么」——Codex 持续模式把 Agent 从一次次对话，推向长时段、无人值守的任务推进，这意味着产品价值开始按「完成的工作量」计价，而不是按「回答的次数」计价。但同一时间，三条约束线同时收紧：商业上，收入增速跟不上资本开支，说明按 token 计费的旧模型很难覆盖持续模式带来的成本膨胀；治理上，监管从「自愿承诺」转向「可验证声明 + 立法限算力」，安全不再是公关话术而是审计项；供给上，从 HBM 到先进制程再到机械硬盘，全链条短缺把「算力自由」变成一个需要提前两年规划的采购问题。更微妙的是密码学那条：Anthropic 以「防滥用」为名限制能力，却被安全研究者视为削弱防御——这说明「安全」这个词在 2027 年前会持续被双方争夺定义权。对从业者而言，真正的分水岭不是会不会用模型，而是能不能在成本、合规、供应链三重约束下，把 Agent 的自主性变成可交付、可验收、可追责的产出。</p>
+      <div class="highlight">当模型开始自己拆分任务，行业的天花板就不再是智能，而是电费、硬盘、审批和可验证的信任。</div>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>打工人视角</div>
+      <div class="worker-tips"><div class="worker-tip"><div class="num">1</div><p>别只看跑分，先算 token 账：持续模式适合边界清晰、可验收的长任务（框架迁移、批量重构、测试补齐），别拿它做开放式探索，否则额度会在一上午蒸发。</p></div><div class="worker-tip"><div class="num">2</div><p>现在就把 AI 使用红线写成一页纸：哪些数据不进模型、哪些领域（安全/密码学/客户隐私）必须人工复核、谁签字负责。等监管文件落地再补，成本要高一个量级。</p></div><div class="worker-tip"><div class="num">3</div><p>存储与硬件涨价会传导到云厂商与 API 报价，年度预算和长期合同建议尽早锁价锁量，别把关键训练/推理计划押在「随时能买到」的假设上。</p></div><div class="worker-tip"><div class="num">4</div><p>给关键依赖准备 B 计划：国产算力与昇腾生态的兼容性验证值得提前做，迁移成本永远在「不得不迁」的那一刻最贵。</p></div><div class="worker-tip"><div class="num">5</div><p>对自主 Agent 建立「抽样复核 + 责任到人」机制：让它跑得久，不等于可以闭眼；把每次长任务的产出留痕，出问题时能回溯到具体步骤。</p></div></div>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <div class="footer">由 <span>小猪猪🐷</span> 自动整理 · 每日 09:00 更新</div>
+</div>
+</body>
+</html>
