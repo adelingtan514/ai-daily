@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日AI早知道 · 2026年12月14日</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: #0f0f13; color: #e8e8f0; min-height: 100vh; padding: 0 0 60px; }
+    .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 40px 20px 36px; text-align: center; border-bottom: 1px solid rgba(99,102,241,0.2); position: relative; overflow: hidden; }
+    .header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.15) 0%, transparent 70%); }
+    .header-badge { display: inline-block; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.4); color: #a5b4fc; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 100px; margin-bottom: 14px; text-transform: uppercase; }
+    .header h1 { font-size: clamp(22px, 5vw, 32px); font-weight: 700; color: #fff; letter-spacing: -0.02em; position: relative; }
+    .header h1 span { color: #818cf8; }
+    .header .date { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.4); position: relative; }
+    .container { max-width: 780px; margin: 0 auto; padding: 0 16px; }
+    .section-title { display: flex; align-items: center; gap: 10px; margin: 36px 0 16px; }
+    .section-title .icon { width: 32px; height: 32px; background: rgba(99,102,241,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .section-title h2 { font-size: 18px; font-weight: 700; color: #c7d2fe; letter-spacing: -0.01em; }
+    .section-title .count { margin-left: auto; font-size: 12px; color: rgba(255,255,255,0.3); }
+    .news-grid { display: flex; flex-direction: column; gap: 10px; }
+    .news-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 16px 18px; transition: border-color 0.2s, background 0.2s; }
+    .news-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(99,102,241,0.3); }
+    .news-card .meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .news-card .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.05em; }
+    .tag-hot { background: rgba(239,68,68,0.15); color: #fca5a5; }
+    .tag-tech { background: rgba(59,130,246,0.15); color: #93c5fd; }
+    .tag-gov { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+    .tag-biz { background: rgba(245,158,11,0.15); color: #fcd34d; }
+    .tag-med { background: rgba(168,85,247,0.15); color: #d8b4fe; }
+    .news-card .news-date { font-size: 11px; color: rgba(255,255,255,0.3); }
+    .news-card h3 { font-size: 15px; font-weight: 600; color: #f0f0ff; line-height: 1.5; margin-bottom: 6px; }
+    .news-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+    .news-card .source { margin-top: 8px; font-size: 11px; color: rgba(255,255,255,0.25); }
+    .news-card .source::before { content: '来源：'; }
+    .news-card .read-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 12px; color: #818cf8; text-decoration: none; border: 1px solid rgba(99,102,241,0.25); padding: 3px 10px; border-radius: 6px; transition: background 0.2s, border-color 0.2s; }
+    .news-card .read-more:hover { background: rgba(99,102,241,0.12); border-color: rgba(99,102,241,0.5); }
+    .news-card .read-more::after { content: ' →'; }
+    .insight-card { background: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(139,92,246,0.06) 100%); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 24px; position: relative; overflow: hidden; }
+    .insight-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%); pointer-events: none; }
+    .insight-topic { display: inline-flex; align-items: center; gap: 6px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; color: #a5b4fc; margin-bottom: 16px; }
+    .insight-card h3 { font-size: 17px; font-weight: 700; color: #e0e7ff; line-height: 1.5; margin-bottom: 20px; }
+    .insight-block { margin-bottom: 20px; }
+    .insight-block:last-child { margin-bottom: 0; }
+    .insight-block-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #a5b4fc; margin-bottom: 10px; letter-spacing: 0.02em; }
+    .insight-block-title .dot { width: 6px; height: 6px; border-radius: 50%; background: #818cf8; flex-shrink: 0; }
+    .insight-block ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .insight-block ul li { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; padding-left: 14px; position: relative; }
+    .insight-block ul li::before { content: '·'; position: absolute; left: 0; color: #6366f1; font-weight: 700; }
+    .insight-block p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+    .insight-block .highlight { background: rgba(99,102,241,0.1); border-left: 2px solid #6366f1; padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 10px; font-size: 13px; color: #c7d2fe; line-height: 1.7; font-style: italic; }
+    .worker-tips { display: flex; flex-direction: column; gap: 8px; }
+    .worker-tip { display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px; }
+    .worker-tip .num { width: 20px; height: 20px; background: rgba(99,102,241,0.2); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #a5b4fc; flex-shrink: 0; margin-top: 1px; }
+    .worker-tip p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+    .footer { text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: rgba(255,255,255,0.2); }
+    .footer span { color: rgba(99,102,241,0.6); }
+  </style>
+</head>
+<body>
+<div class="header">
+  <div class="header-badge">🤖 每日AI早知道</div>
+  <h1>每日AI早知道 · <span>2026</span></h1>
+  <div class="date">12月14日（周一）· 由小猪猪🐷整理</div>
+</div>
+<div class="container">
+  <div class="section-title">
+    <div class="icon">📰</div>
+    <h2>行业动态</h2>
+    <span class="count">8 条 · 最近 48 小时</span>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-med">🧠 科学</span>
+        <span class="news-date">2026-12-14</span>
+      </div>
+      <h3>OpenAI 公布 12 篇数学论文，涉及黎曼猜想、abc 猜想等数论重大难题</h3>
+      <p>据麻省理工科技评论报道，OpenAI 一次性发布 12 篇数学方向研究成果，覆盖黎曼猜想验证、abc 猜想等多个数论核心难题，AI 在基础数学研究中的角色从「辅助计算」向「提出并验证猜想」推进。</p>
+      <div class="source">麻省理工科技评论 / 新浪财经</div>
+      <a class="read-more" href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxORGJGX2JhRWR4MXBfSnZEelpHREY4MnFLYnBQcVhXOFBBQTNVRWJwNklBTTdJX0trSnJ5ZFdOYWJiSzhXVlFfaV9xckdub19uaGc5am9nWUI3WXVuMTBRVjkzOHVyX25QeHNRVFM0ZEcycUVzakxNbmRQdDhGSFJheVY1Mzd4VUdJR2dR?oc=5" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-hot">🔥 热点</span>
+        <span class="news-date">2026-12-13</span>
+      </div>
+      <h3>马斯克：未来两至三年，AI 智能体 Token 消耗量将达人类的 1000 倍</h3>
+      <p>马斯克给出一个极具冲击力的量化预测：随着智能体大规模接管任务执行，Token 消耗量将在 2–3 年内达到人类总量的千倍级别。这意味着算力需求的重心正从「人问 AI 答」转向「AI 之间高频协作」。</p>
+      <div class="source">上海有色金属网</div>
+      <a class="read-more" href="https://news.google.com/rss/articles/CBMickFVX3lxTE42dDdRNjdUeHIzLTNuX1dMWVFSUXpib1Z2LVIyZXBpdl9BMmdpUDBGa2cwaXFYRDZDenBCa3o1Z1FONzA4QUNITkVkZGkwaG1FcEJxaVp3dURheDhYT29RVjl2ZlJacWtoTlJ6Mng1?oc=5" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-gov">🏛 政策</span>
+        <span class="news-date">2026-12-13</span>
+      </div>
+      <h3>中国多地密集推出「算力券」，算力政策从建设端转向消费端</h3>
+      <p>联合早报报道，多个城市开始发放「算力券」，补贴对象从数据中心建设转向实际使用算力的中小企业与开发者。政策思路由「建产能」转为「买需求」，直接降低 AI 应用侧的试错成本。</p>
+      <div class="source">联合早报</div>
+      <a class="read-more" href="https://news.google.com/rss/articles/CBMia0FVX3lxTE5HY1oyZEg0X1J1U1hTeGVFc2h4cVNZSEZFZGllY1dqdFNmTlVaQXhOTGdUdjZPR2czRjRkRXlmam8xa0o4TlFvTjRDdlFqR2xldWhPOUd6d2VBc3RDYy1rMVVleFp3LTlsQnI4?oc=5" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-gov">🏛 政策</span>
+        <span class="news-date">2026-12-12</span>
+      </div>
+      <h3>北京医疗机构明年普遍落地 AI 产品，百年老院为机房配上「AI 管家」</h3>
+      <p>北京市政府门户网站消息，北京医疗机构将于明年普遍落地人工智能产品，已有百年老院在机房运维环节引入「AI 管家」。医疗成为 AI 落地最确定的高价值场景之一，且从辅助诊断延伸到基础设施运维。</p>
+      <div class="source">北京市人民政府门户网站</div>
+      <a class="read-more" href="https://news.google.com/rss/articles/CBMif0FVX3lxTE1LLUh0VDlJczU0U3g1akloZ2JJUjU1VUV2OHNQY2htNTgyUG1ESUtJMkY2aWRCNnlEMTN1UldycS1HenJVUmNNRG5fZzVsQ3NjTFBhd21wRnhCcWw1bzlidU9sRnk1OEZQVkh1Z1BqWlZ6akNEUFdsVi1sRGN4TXM?oc=5" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 商业</span>
+        <span class="news-date">2026-12-13</span>
+      </div>
+      <h3>阿里正在摘下「豆包手机」们的成果？</h3>
+      <p>澎湃新闻分析指出，AI 手机这一轮的交互创新由字节「豆包」等先行者试水，而阿里凭借电商、支付与本地生活生态，正成为实际承接用户与交易的一环。入口之争的关键不在模型，而在谁能闭环交易。</p>
+      <div class="source">澎湃新闻</div>
+      <a class="read-more" href="https://news.google.com/rss/articles/CBMiYEFVX3lxTFA3LUFOZjRkaUtROVU1ZnJUczhrNUM1ZzNjTG9XdWhoaWVubXozWnlodkNWVlc3Z0FmZk1pbWdCOTBrR25PMS1Ybzc0STVzTURsTkRLY1pCYmlwb2tNaEhINQ?oc=5" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 产业</span>
+        <span class="news-date">2026-12-13</span>
+      </div>
+      <h3>对话王若宸：离开 OpenAI 的 20 个月后，我更相信创业公司才能做成物理 AI</h3>
+      <p>一位前 OpenAI 研究者的复盘：大厂擅长把能力做成平台，但物理 AI（机器人、具身智能）需要软硬件深度耦合与快速迭代，组织形态决定了创业公司在场景打磨上更有优势。</p>
+      <div class="source">新浪网</div>
+      <a class="read-more" href="https://news.google.com/rss/articles/CBMif0FVX3lxTE1RdEZmTFhtSWdGSEt4c19iSXB1U0p5RGlaNTdwZ1A0VHVXQmpKWjZjVGNEN2hfOWRKOGlZcjFSRVV6TWR4NGxDY2QtODlSVHlEVzdJN2x6TkJmMXNUczRqclY0UFZkUkEzUFVWa0tDU2hzNFRLTHNEOWRseUl1Y28?oc=5" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 产品</span>
+        <span class="news-date">2026-12-11</span>
+      </div>
+      <h3>亚马逊拟推出多款移动 AI 设备，AI 硬件赛道再添大玩家</h3>
+      <p>消息称亚马逊计划推出多款移动形态的 AI 设备。叠加此前 Alexa+ 的改造，亚马逊试图把语音助手从「家里的音箱」变成「随身携带的入口」，AI 硬件的形态之争仍在早期。</p>
+      <div class="source">东方财富网</div>
+      <a class="read-more" href="https://news.google.com/rss/articles/CBMiYEFVX3lxTFBhVlNGc2JBN0s2QmVmbXh5WWNvcmVOd0o4cC1XRlZvc3B5RUcxTlo1aEpKRndHWXd1RTB1WmQwNGhFTHZuVkxUUDdIcGk5Y052Uk92OEFILVo1X0tpcmROaA?oc=5" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-hot">🔥 热点</span>
+        <span class="news-date">2026-12-11</span>
+      </div>
+      <h3>国际人工智能开放创新会议开幕：AI 如何成为「公共产品」</h3>
+      <p>会议聚焦 AI 的公共品属性——开源模型、公共算力与数据基础设施如何让中小机构也用得起 AI。全球 AI 治理的讨论正从「风险管控」扩展到「普惠供给」。</p>
+      <div class="source">紫牛新闻</div>
+      <a class="read-more" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE5hXy13SW9Bd1AtdGY5MFhlUFZlRjdCSG50d2kyQXBwZ01YZXFTOEpXWldfSlpMYndDTWg4d212VUdqMzFDWS1uS3BmVHdNRF9CdWV4MmRMU0VmUzdiNExlR2RuWmVlYThT?oc=5" target="_blank">查看原文</a>
+    </div></div>
+  <div class="section-title">
+    <div class="icon">💡</div>
+    <h2>今日洞察</h2>
+  </div>
+  <div class="insight-card">
+    <div class="insight-topic">🎯 今日话题</div>
+    <h3>AI 的「下半场」不在榜单上，而在算力账单和机房里</h3>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>事实</div>
+      <ul><li>OpenAI 一次性抛出 12 篇数学论文，AI 开始参与「猜想级」基础研究，而不只是解题。</li><li>马斯克预测 2–3 年内智能体 Token 消耗达人类 1000 倍，算力需求结构从人机对话转向机器协作。</li><li>中国多地发「算力券」，补贴从建数据中心转成补贴实际用量，政策开始为「使用侧」买单。</li><li>北京医疗机构明年普遍落地 AI 产品，「AI 管家」已用于机房运维这类传统场景。</li></ul>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>观点</div>
+      <p>把这四条放在一起看，会发现行业重心正在发生一次安静的迁移：过去两年大家比的是模型分数和发布会声量，现在决定胜负的是三件很「土」的事——算力账单能不能算得过来、场景里有没有人真的在用、以及交付后谁负责运维。算力券把补贴从建设端推向消费端，本质上是承认「产能不缺、需求不足」；北京医院给机房配 AI 管家，说明高价值落地往往出现在不性感的运维环节；而基础数学的突破提醒我们，能力上限仍在快速抬升，护城河不能只靠模型代差。对大多数团队来说，真正的机会不是训练更大的模型，而是找到一个算得清 ROI 的窄场景，把 AI 嵌进现有流程里。</p>
+      <div class="highlight">模型的差距在缩小，场景的差距在放大。</div>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>打工人视角</div>
+      <div class="worker-tips"><div class="worker-tip"><div class="num">1</div><p>做一次「算力成本体检」：把团队每月 Token / GPU 支出按项目列出来，找出消耗最大但产出最模糊的那一项，本周砍掉或降级。</p></div><div class="worker-tip"><div class="num">2</div><p>选场景时优先看「运维型、重复型、有人天天抱怨」的环节，而不是 PPT 上最亮眼的环节——北京医院的机房管家就是范例。</p></div><div class="worker-tip"><div class="num">3</div><p>关注本地算力券 / 模型券申报窗口，中小团队一年省下的成本可能比多拿一轮融资更容易。</p></div></div>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <div class="footer">由 <span>小猪猪🐷</span> 自动整理 · 每日 09:00 更新</div>
+</div>
+</body>
+</html>
