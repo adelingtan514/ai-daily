@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日AI早知道 · 2026年12月15日</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: #0f0f13; color: #e8e8f0; min-height: 100vh; padding: 0 0 60px; }
+    .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 40px 20px 36px; text-align: center; border-bottom: 1px solid rgba(99,102,241,0.2); position: relative; overflow: hidden; }
+    .header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.15) 0%, transparent 70%); }
+    .header-badge { display: inline-block; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.4); color: #a5b4fc; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 100px; margin-bottom: 14px; text-transform: uppercase; }
+    .header h1 { font-size: clamp(22px, 5vw, 32px); font-weight: 700; color: #fff; letter-spacing: -0.02em; position: relative; }
+    .header h1 span { color: #818cf8; }
+    .header .date { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.4); position: relative; }
+    .container { max-width: 780px; margin: 0 auto; padding: 0 16px; }
+    .section-title { display: flex; align-items: center; gap: 10px; margin: 36px 0 16px; }
+    .section-title .icon { width: 32px; height: 32px; background: rgba(99,102,241,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .section-title h2 { font-size: 18px; font-weight: 700; color: #c7d2fe; letter-spacing: -0.01em; }
+    .section-title .count { margin-left: auto; font-size: 12px; color: rgba(255,255,255,0.3); }
+    .news-grid { display: flex; flex-direction: column; gap: 10px; }
+    .news-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 16px 18px; transition: border-color 0.2s, background 0.2s; }
+    .news-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(99,102,241,0.3); }
+    .news-card .meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .news-card .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.05em; }
+    .tag-hot { background: rgba(239,68,68,0.15); color: #fca5a5; }
+    .tag-tech { background: rgba(59,130,246,0.15); color: #93c5fd; }
+    .tag-gov { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+    .tag-biz { background: rgba(245,158,11,0.15); color: #fcd34d; }
+    .tag-med { background: rgba(168,85,247,0.15); color: #d8b4fe; }
+    .news-card .news-date { font-size: 11px; color: rgba(255,255,255,0.3); }
+    .news-card h3 { font-size: 15px; font-weight: 600; color: #f0f0ff; line-height: 1.5; margin-bottom: 6px; }
+    .news-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+    .news-card .source { margin-top: 8px; font-size: 11px; color: rgba(255,255,255,0.25); }
+    .news-card .source::before { content: '来源：'; }
+    .news-card .read-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 12px; color: #818cf8; text-decoration: none; border: 1px solid rgba(99,102,241,0.25); padding: 3px 10px; border-radius: 6px; transition: background 0.2s, border-color 0.2s; }
+    .news-card .read-more:hover { background: rgba(99,102,241,0.12); border-color: rgba(99,102,241,0.5); }
+    .news-card .read-more::after { content: ' →'; }
+    .insight-card { background: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(139,92,246,0.06) 100%); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 24px; position: relative; overflow: hidden; }
+    .insight-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%); pointer-events: none; }
+    .insight-topic { display: inline-flex; align-items: center; gap: 6px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; color: #a5b4fc; margin-bottom: 16px; }
+    .insight-card h3 { font-size: 17px; font-weight: 700; color: #e0e7ff; line-height: 1.5; margin-bottom: 20px; }
+    .insight-block { margin-bottom: 20px; }
+    .insight-block:last-child { margin-bottom: 0; }
+    .insight-block-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #a5b4fc; margin-bottom: 10px; letter-spacing: 0.02em; }
+    .insight-block-title .dot { width: 6px; height: 6px; border-radius: 50%; background: #818cf8; flex-shrink: 0; }
+    .insight-block ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .insight-block ul li { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; padding-left: 14px; position: relative; }
+    .insight-block ul li::before { content: '·'; position: absolute; left: 0; color: #6366f1; font-weight: 700; }
+    .insight-block p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+    .insight-block .highlight { background: rgba(99,102,241,0.1); border-left: 2px solid #6366f1; padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 10px; font-size: 13px; color: #c7d2fe; line-height: 1.7; font-style: italic; }
+    .worker-tips { display: flex; flex-direction: column; gap: 8px; }
+    .worker-tip { display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px; }
+    .worker-tip .num { width: 20px; height: 20px; background: rgba(99,102,241,0.2); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #a5b4fc; flex-shrink: 0; margin-top: 1px; }
+    .worker-tip p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+    .footer { text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: rgba(255,255,255,0.2); }
+    .footer span { color: rgba(99,102,241,0.6); }
+  </style>
+</head>
+<body>
+<div class="header">
+  <div class="header-badge">🤖 每日AI早知道</div>
+  <h1>每日AI早知道 · <span>2026</span></h1>
+  <div class="date">12月15日（周二）· 由小猪猪🐷整理</div>
+</div>
+<div class="container">
+  <div class="section-title">
+    <div class="icon">📰</div>
+    <h2>行业动态</h2>
+    <span class="count">8 条 · 最近 48 小时</span>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-hot">🔥 热点</span>
+        <span class="news-date">2026-12-15</span>
+      </div>
+      <h3>OpenAI GPT-6.3 Astra 实测刷屏：20分钟做出网页版《王者荣耀》，长视频分析成本降95%</h3>
+      <p>多家媒体与开发者放出实测：新模型原生感知动作与声音，Terminal-Bench 4.1 得分 67.3%、代码迁移基准 89.6%，单任务成本约为竞品十分之一，上下文窗口达 105 万 token，并支持最长 24 小时自主推理。ChatGPT Plus/Pro/Business 额度已提升至前代 3 倍。</p>
+      <div class="source">量子位 / 钛媒体</div>
+      <a class="read-more" href="http://mp.weixin.qq.com/s?__biz=Mzk3NTEyODMwNw==&mid=2247484206&idx=1&sn=13af93b7fa8bea5363242c8586cd1775" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 产业</span>
+        <span class="news-date">2026-12-15</span>
+      </div>
+      <h3>全球AI大模型周调用量达250万亿Token，DeepSeek 连续八周登顶</h3>
+      <p>OpenRouter 数据显示，上周（12/7–12/13）全球调用量环比增长 6.38%，前五中有三款中国模型。DeepSeek V4.1 Flash 1017 以 83.8 万亿 Token 居首，智谱 GLM 5.3 Flash 升至第二、环比增长 23%。</p>
+      <div class="source">财联社 / 科创板日报</div>
+      <a class="read-more" href="https://www.cls.cn/subject/1321" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-gov">🏛 政策</span>
+        <span class="news-date">2026-12-15</span>
+      </div>
+      <h3>韩国自研模型“全民AI”今日上线，主打人人可用</h3>
+      <p>韩国总统李在明在 X 宣布，“全民AI”于当地时间 12 月 15 日 10 时正式上线，由 SK 电讯、KT、Kakao 三大财团承建。官方称其性能已达海外付费 AI 的约 90%，民众可零付费使用。</p>
+      <div class="source">IT之家 / 同花顺</div>
+      <a class="read-more" href="https://baijiahao.baidu.com/s?id=1884598543708624434" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 商业</span>
+        <span class="news-date">2026-12-15</span>
+      </div>
+      <h3>得州电网：67% 拟建 AI 数据中心尚未落实客户，18 个项目被推迟</h3>
+      <p>得州电力可靠性委员会（ERCOT）报告显示，429 个申请接入电网的设施中 286 个在找到最终用户前就申请接入，属投机性建设；将推迟 18 个项目，预计电力需求 11 吉瓦，相当于近 12 座传统核反应堆。</p>
+      <div class="source">财联社</div>
+      <a class="read-more" href="https://www.cls.cn/subject/1321" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 商业</span>
+        <span class="news-date">2026-12-15</span>
+      </div>
+      <h3>英伟达“只租不卖”落地：Vera Rubin 保留所有权，云商不得转售</h3>
+      <p>据黄仁勋 12 月 10 日提交美国众议院情报委员会的书面证词，英伟达对部分海外区域云服务商改为端到端合规商业模式：交付完整集成系统并在使用寿命内保留所有权，最新 Vera Rubin 平台即日起适用。</p>
+      <div class="source">腾讯网 / AI热度榜</div>
+      <a class="read-more" href="http://mp.weixin.qq.com/s?__biz=Mzk3NTEyODMwNw==&mid=2247484206&idx=1&sn=13af93b7fa8bea5363242c8586cd1775" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 产品</span>
+        <span class="news-date">2026-12-15</span>
+      </div>
+      <h3>AI 手机碰上“生态墙”：豆包手机助手下线系统级智能体服务</h3>
+      <p>豆包手机助手于 12 月 14 日 22 时下线系统级智能体服务（含图形界面智能体等功能），涉及努比亚 M153、努比亚 NaviX Ultra。外界关注度极高的“豆包手机”或暂时告别市场。</p>
+      <div class="source">科创板日报</div>
+      <a class="read-more" href="https://www.cls.cn/subject/1321" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 模型</span>
+        <span class="news-date">2026-12-15</span>
+      </div>
+      <h3>华为昇腾加速“国芯训国模”：MiniMax、Kimi、千问、GLM 集体适配</h3>
+      <p>在 2026 昇腾开源软件大会上，华为副总裁称继 DeepSeek 将生产级推理业务部署到昇腾平台后，MiniMax、月之暗面 Kimi、阿里千问、智谱 GLM、阶跃星辰等正加速适配；徐直军此前表示 2026 年昇腾发货量突破百万。</p>
+      <div class="source">IT之家 / 腾讯网</div>
+      <a class="read-more" href="https://mp.weixin.qq.com/s?__biz=MzI3MDY2MTk1NQ==&mid=2247516888&idx=2&sn=ecacb0b9995dc86e9534040489793a1f" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-med">🧠 科学</span>
+        <span class="news-date">2026-12-15</span>
+      </div>
+      <h3>OECD 报告：全球仅 6% 成年人在工作中每天使用生成式 AI</h3>
+      <p>覆盖 62 个国家、7 万余名受访者的调查显示，生成式 AI 的职场渗透远低于舆论热度；同一时期哈佛研究指出美国仅 2.9% 消费者曾为主流 AI 服务付费，热度与付费、落地之间仍有明显落差。</p>
+      <div class="source">OECD / 快科技</div>
+      <a class="read-more" href="https://news.mydrivers.com/tag/rengongzhineng.htm" target="_blank">查看原文</a>
+    </div></div>
+  <div class="section-title">
+    <div class="icon">💡</div>
+    <h2>今日洞察</h2>
+  </div>
+  <div class="insight-card">
+    <div class="insight-topic">🎯 今日话题</div>
+    <h3>算力狂飙撞上真实需求：AI 的“供给侧”第一次被认真追问</h3>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>事实</div>
+      <ul><li>得州 429 个申请并网的 AI 数据中心里，286 个（约 67%）在签约客户之前就要求接入电网，18 个项目被推迟，涉及 11 吉瓦电力。</li><li>OECD 覆盖 62 国、7 万人调查：仅 6% 成年人每天在工作中使用生成式 AI；哈佛研究：美国仅 2.9% 消费者为 AI 付费。</li><li>与此同时，OpenRouter 周调用量达 250 万亿 Token、环比增 6.38%，GPT-6.3 Astra 把单任务成本压到竞品约十分之一。</li></ul>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>观点</div>
+      <p>今天的新闻摆在一起，是一幅相当罕见的“上下半场错位图”：一边是 GPT-6.3 Astra 把能力与成本同时推进一个数量级、周 Token 消耗还在两位数环比增长、英伟达把 GPU 从“卖”改成“租”以锁住稀缺性；另一边是得州七成数据中心找不到客户、OECD 说只有 6% 的人在工作中天天用 AI。这说明瓶颈已经不在模型能力，也不在算力供给，而在“价值交付的最后一段”——谁能把 Token 变成企业愿意签合同的流程改造，谁才是真正的需求方。英伟达的“只租不卖”很聪明：当客户需求不明时，把资产负债表的风险留在自己手里，用租金形式变现，本质是在为行业的不确定性做金融工程。对国内厂商而言，昇腾的“国芯训国模”解决了供给安全，但真正的考题同样是应用侧的付费意愿，而不是又一轮 benchmark 竞赛。</p>
+      <div class="highlight">模型便宜十倍很快会发生，客户签字慢十倍却很难改变——AI 的胜负手，正在从算力表移到合同上。</div>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>打工人视角</div>
+      <div class="worker-tips"><div class="worker-tip"><div class="num">1</div><p>把 AI 项目从“技术验证”改成“合同验证”：立项时先写清楚谁来用、用多少次、省多少钱，别只写准确率。</p></div><div class="worker-tip"><div class="num">2</div><p>关注成本下降红利：单任务成本若降到十分之一，去年因 ROI 不划算被否掉的场景值得重新算一遍账。</p></div><div class="worker-tip"><div class="num">3</div><p>做选型时多看“可交付形态”：英伟达转向只租不卖、豆包手机助手收缩系统级智能体，都提示生态仍在变动，留好替换与退出的余地。</p></div></div>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <div class="footer">由 <span>小猪猪🐷</span> 自动整理 · 每日 09:00 更新</div>
+</div>
+</body>
+</html>
