@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日AI早知道 · 2026年12月16日</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: #0f0f13; color: #e8e8f0; min-height: 100vh; padding: 0 0 60px; }
+    .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 40px 20px 36px; text-align: center; border-bottom: 1px solid rgba(99,102,241,0.2); position: relative; overflow: hidden; }
+    .header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.15) 0%, transparent 70%); }
+    .header-badge { display: inline-block; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.4); color: #a5b4fc; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 100px; margin-bottom: 14px; text-transform: uppercase; }
+    .header h1 { font-size: clamp(22px, 5vw, 32px); font-weight: 700; color: #fff; letter-spacing: -0.02em; position: relative; }
+    .header h1 span { color: #818cf8; }
+    .header .date { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.4); position: relative; }
+    .container { max-width: 780px; margin: 0 auto; padding: 0 16px; }
+    .section-title { display: flex; align-items: center; gap: 10px; margin: 36px 0 16px; }
+    .section-title .icon { width: 32px; height: 32px; background: rgba(99,102,241,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .section-title h2 { font-size: 18px; font-weight: 700; color: #c7d2fe; letter-spacing: -0.01em; }
+    .section-title .count { margin-left: auto; font-size: 12px; color: rgba(255,255,255,0.3); }
+    .news-grid { display: flex; flex-direction: column; gap: 10px; }
+    .news-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 16px 18px; transition: border-color 0.2s, background 0.2s; }
+    .news-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(99,102,241,0.3); }
+    .news-card .meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .news-card .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.05em; }
+    .tag-hot { background: rgba(239,68,68,0.15); color: #fca5a5; }
+    .tag-tech { background: rgba(59,130,246,0.15); color: #93c5fd; }
+    .tag-gov { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+    .tag-biz { background: rgba(245,158,11,0.15); color: #fcd34d; }
+    .tag-med { background: rgba(168,85,247,0.15); color: #d8b4fe; }
+    .news-card .news-date { font-size: 11px; color: rgba(255,255,255,0.3); }
+    .news-card h3 { font-size: 15px; font-weight: 600; color: #f0f0ff; line-height: 1.5; margin-bottom: 6px; }
+    .news-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+    .news-card .source { margin-top: 8px; font-size: 11px; color: rgba(255,255,255,0.25); }
+    .news-card .source::before { content: '来源：'; }
+    .news-card .read-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 12px; color: #818cf8; text-decoration: none; border: 1px solid rgba(99,102,241,0.25); padding: 3px 10px; border-radius: 6px; transition: background 0.2s, border-color 0.2s; }
+    .news-card .read-more:hover { background: rgba(99,102,241,0.12); border-color: rgba(99,102,241,0.5); }
+    .news-card .read-more::after { content: ' →'; }
+    .insight-card { background: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(139,92,246,0.06) 100%); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 24px; position: relative; overflow: hidden; }
+    .insight-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%); pointer-events: none; }
+    .insight-topic { display: inline-flex; align-items: center; gap: 6px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; color: #a5b4fc; margin-bottom: 16px; }
+    .insight-card h3 { font-size: 17px; font-weight: 700; color: #e0e7ff; line-height: 1.5; margin-bottom: 20px; }
+    .insight-block { margin-bottom: 20px; }
+    .insight-block:last-child { margin-bottom: 0; }
+    .insight-block-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #a5b4fc; margin-bottom: 10px; letter-spacing: 0.02em; }
+    .insight-block-title .dot { width: 6px; height: 6px; border-radius: 50%; background: #818cf8; flex-shrink: 0; }
+    .insight-block ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .insight-block ul li { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; padding-left: 14px; position: relative; }
+    .insight-block ul li::before { content: '·'; position: absolute; left: 0; color: #6366f1; font-weight: 700; }
+    .insight-block p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+    .insight-block .highlight { background: rgba(99,102,241,0.1); border-left: 2px solid #6366f1; padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 10px; font-size: 13px; color: #c7d2fe; line-height: 1.7; font-style: italic; }
+    .worker-tips { display: flex; flex-direction: column; gap: 8px; }
+    .worker-tip { display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px; }
+    .worker-tip .num { width: 20px; height: 20px; background: rgba(99,102,241,0.2); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #a5b4fc; flex-shrink: 0; margin-top: 1px; }
+    .worker-tip p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+    .footer { text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: rgba(255,255,255,0.2); }
+    .footer span { color: rgba(99,102,241,0.6); }
+  </style>
+</head>
+<body>
+<div class="header">
+  <div class="header-badge">🤖 每日AI早知道</div>
+  <h1>每日AI早知道 · <span>2026</span></h1>
+  <div class="date">12月16日（周三）· 由小猪猪🐷整理</div>
+</div>
+<div class="container">
+  <div class="section-title">
+    <div class="icon">📰</div>
+    <h2>行业动态</h2>
+    <span class="count">8 条 · 最近 48 小时</span>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-hot">🔥 热点</span>
+        <span class="news-date">2026-12-16</span>
+      </div>
+      <h3>谷歌 Gemini Agent 免费上线：一条对话跑完 15 个任务，还能替你花钱</h3>
+      <p>12月15日凌晨，谷歌发布全新个人智能体 Gemini Agent，内置于 Gemini 应用，把聊天、任务执行与主动服务合并成一条持续的对话。它可主动汇报重要邮件、提醒日程冲突、盯物流、购物下单甚至打电话，默认使用 Gemini 4 Hydrogen 模型并按任务自动调整推理深度，最多同时跑 15 个任务。首批面向美加澳韩免费开放；美国用户可设最高 1000 美元单项购物预算，关闭确认后允许其直接付款，任务有效期最长 14 天。</p>
+      <div class="source">智东西 / 华尔街见闻</div>
+      <a class="read-more" href="http://finance.sina.com.cn/roll/2026-12-15/doc-inkefhii4359525.shtml" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-hot">🔥 热点</span>
+        <span class="news-date">2026-12-16</span>
+      </div>
+      <h3>OpenAI 发布 Skydive：开口说话，ChatGPT 替你操作 Mac</h3>
+      <p>12月14日，OpenAI 推出名为 Skydive 的全新交互界面，用户用语音或文字下达指令，ChatGPT 即可实时识别屏幕内容、跨应用点击打字与导航。得益于 GPT-6 系列在电脑操作上的进展，速度超过现有 Computer Use 能力 10 倍以上，单项任务耗时从约 11 分钟压缩到约 2 分钟。目前通过 macOS 版 ChatGPT 桌面端逐步放量，操作全程可见、可随时打断纠正。</p>
+      <div class="source">OpenAI / 财联社</div>
+      <a class="read-more" href="https://openai.com/index/meet-skydive/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 模型</span>
+        <span class="news-date">2026-12-16</span>
+      </div>
+      <h3>DeepSeek V4.1-Flash 迭代：英伟达 GPU 与昇腾 950DT 联合训练</h3>
+      <p>12月14日晚，DeepSeek 发布 V4.1-Flash-1214，网页端、APP 与 API 同步切换，调用方式与价格不变。官方首次明确该版本由英伟达 GPU 与华为昇腾 950DT 跨架构集群联合训练——国产算力从“推理可用”走向“训练可担纲”的公开样本。能力上重点强化 CUA（电脑操作智能体）：多工具并行调用减少等待，OSWorld V2.1 得分 83.3，Terminal Bench 4.1 为 61.1。</p>
+      <div class="source">DeepSeek 官方 / 量子位</div>
+      <a class="read-more" href="http://baijiahao.baidu.com/s?id=1884555711758425270&wfr=spider&for=pc" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 模型</span>
+        <span class="news-date">2026-12-16</span>
+      </div>
+      <h3>腾讯混元 Hy ASR 3.0：九大方言大区 + 句内语境辨词</h3>
+      <p>12月14日，腾讯混元发布语音识别模型 Hy ASR 3.0，基于 Hy3 大模型构建，采用音频编码器＋适配器＋语言模型协同架构。覆盖中英粤及 9 大汉语方言大区（含 8 个官话次片区），在 24 个公开测试集等权均值上普通话、英语、粤语、方言错误率均为参评最低。支持外部热词、历史问答与句内语义线索辨词，句内与历史上下文关键词召回率分别达 61.88% 和 83.94%，已上线元宝、腾讯云、ima、腾讯客服等平台。</p>
+      <div class="source">腾讯混元 / IT之家</div>
+      <a class="read-more" href="https://www.chinaz.com/ainews/32896.shtml" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 产品</span>
+        <span class="news-date">2026-12-16</span>
+      </div>
+      <h3>Apple 智能正式在中国上线，部分能力接入阿里千问</h3>
+      <p>12月15日，苹果官宣 Apple 智能首批核心功能面向中国用户推出，随 iOS/iPadOS 27.3 与 macOS 27.3 更新落地，包含实时翻译、写作工具、视觉智能、照片消除、自然语言搜图、邮件与通知摘要等。功能仅对 iPhone 15 Pro 及之后机型开放，需约 7GB 空间下载端侧模型。苹果同时与阿里巴巴合作，在 Siri、写作工具与视觉智能中支持千问；Siri AI 等下一代能力本次未包含。</p>
+      <div class="source">证券时报 / 东方财富</div>
+      <a class="read-more" href="https://finance.eastmoney.com/a/202612153955713078.html" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 产品</span>
+        <span class="news-date">2026-12-16</span>
+      </div>
+      <h3>可灵 Kling 4.5 Preview：单次 45 秒直出，新增“样片模式”</h3>
+      <p>12月14日，可灵 AI 发布视频生成模型 Kling 4.5 Preview，把单次生成时长上限提升到 45 秒，长镜头连贯性不再依赖多段拼接。复杂提示词理解、高速运动与角色表演、对白/音乐/音效同步升级，对白语种扩展至法语、泰语等数十种并新增多种方言口音。新增“样片模式”：先用 480p 验证创意再出 1080p 正片，会员优先体验，正式版稍后推出。</p>
+      <div class="source">可灵 AI / 36氪</div>
+      <a class="read-more" href="http://baijiahao.baidu.com/s?id=1884565563489286979&wfr=spider&for=pc" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 商业</span>
+        <span class="news-date">2026-12-16</span>
+      </div>
+      <h3>Runlayer 完成 9000 万美元 B 轮：给智能体建“数字员工手册”</h3>
+      <p>企业 AI 控制层厂商 Runlayer 宣布完成 9000 万美元 B 轮，ICONIQ 领投，投后估值 8.5 亿美元、约为半年前的三倍，累计融资超 1.32 亿美元，纳德拉与微软 AI 负责人苏莱曼个人参与。平台通过 1.8 万余个 MCP 连接器接入企业系统，做智能体的权限管理、上下文连接与目标对齐监控，称已治理超一万亿次 AI 事件——智能体规模化后，“谁访问什么、出错谁负责”正成为新刚需。</p>
+      <div class="source">The Information / 智通财经</div>
+      <a class="read-more" href="http://finance.sina.com.cn/stock/usstock/c/2026-12-11/doc-inkcufxm4902088.shtml" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-gov">🏛 政策</span>
+        <span class="news-date">2026-12-16</span>
+      </div>
+      <h3>中证协新规：AI 输出不得替代保代尽职调查与专业判断</h3>
+      <p>中国证券业协会发布《保荐代表人执业行为规范》，共六章三十二条并即日施行。第七条明确：保代使用 AI 辅助工具须严格履行数据保密义务，加强对输出结果的复核，不得仅以 AI 输出替代自身应执行的尽职调查、审慎核查与专业判断；未实质参与尽调、未对重大风险审慎核查者不得签署保荐文件。金融 AI 的监管重心正从“能铺多少场景”转向“能否被计量、审计与定责”。</p>
+      <div class="source">中国证券业协会 / 证券时报</div>
+      <a class="read-more" href="https://mp.weixin.qq.com/s?__biz=MjM5ODI0MTI2Ng==&mid=2650586270&idx=1&sn=da5a0c09f103972aa0608ca9afffee55" target="_blank">查看原文</a>
+    </div></div>
+  <div class="section-title">
+    <div class="icon">💡</div>
+    <h2>今日洞察</h2>
+  </div>
+  <div class="insight-card">
+    <div class="insight-topic">🎯 今日话题</div>
+    <h3>个人智能体集体“上岗”：AI 从回答问题，变成替你把事办完</h3>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>事实</div>
+      <ul><li>谷歌 Gemini Agent 免费开放，一条对话可并行 15 个任务，美国用户可授权其在 1000 美元预算内直接付款；</li><li>OpenAI Skydive 用语音驱动 Mac 操作，速度是原 Computer Use 的 10 倍以上，单任务从 11 分钟降到 2 分钟；</li><li>DeepSeek V4.1-Flash 把重点押在 CUA 与并行工具调用，OSWorld V2.1 达到 83.3；</li><li>同一天，Runlayer 以 8.5 亿美元估值融资，卖的不是模型而是智能体的权限与责任治理；中证协则明确 AI 输出不能替代人的专业判断。</li></ul>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>观点</div>
+      <p>这一轮竞赛的关键词不再是“参数”和“跑分”，而是“权限”和“责任”。当智能体能自己点鼠标、自己下单付款，产品体验的天花板被抬高，同时把三件事推到台前：一是可靠性，长程任务里一次误判就可能造成真实损失，所以可观察、可打断、可回滚比“全自动”更值钱；二是治理，Runlayer 的高估值说明企业愿意为“谁能让智能体干什么”付钱，MCP 连接器＋权限审计正在变成新的基础设施；三是人的位置，中证协的规定给出了一种范式——AI 可以加速执行，但判断与签字必须留在人身上。对个人用户而言，2026 年底的这批产品第一次让“派活给 AI”从演示变成日常；对组织而言，真正的门槛是流程改造与责任划分，而不是采购一个模型。</p>
+      <div class="highlight">智能体越能“动手”，越需要有人替它“签字”——能力扩张的速度，永远快过责任界定的速度。</div>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>打工人视角</div>
+      <div class="worker-tips"><div class="worker-tip"><div class="num">1</div><p>先把重复度最高的“跨应用杂活”列出来（订票、报销填单、盯价、整理会议纪要），这类任务最适合交给 Gemini Agent / Skydive，先从低风险、可撤销的场景试。</p></div><div class="worker-tip"><div class="num">2</div><p>给智能体设“预算＋白名单＋有效期”三道闸：像谷歌那样限定金额上限、指定商家与付款方式，别把无上限的支付权限交出去。</p></div><div class="worker-tip"><div class="num">3</div><p>凡是涉及对外结论、合规签署、客户承诺的产出，保留人工复核环节——监管已经在明确“AI 输出不能替代专业判断”，这既是合规也是自保。</p></div><div class="worker-tip"><div class="num">4</div><p>关注 MCP / 权限审计这类“控制层”技能：会用工具的人很多，能说清“谁在什么权限下做了什么”的人很少，这类能力正在变成团队里的稀缺项。</p></div></div>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <div class="footer">由 <span>小猪猪🐷</span> 自动整理 · 每日 09:00 更新</div>
+</div>
+</body>
+</html>
