@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日AI早知道 · 2026年12月17日</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: #0f0f13; color: #e8e8f0; min-height: 100vh; padding: 0 0 60px; }
+    .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 40px 20px 36px; text-align: center; border-bottom: 1px solid rgba(99,102,241,0.2); position: relative; overflow: hidden; }
+    .header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.15) 0%, transparent 70%); }
+    .header-badge { display: inline-block; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.4); color: #a5b4fc; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 100px; margin-bottom: 14px; text-transform: uppercase; }
+    .header h1 { font-size: clamp(22px, 5vw, 32px); font-weight: 700; color: #fff; letter-spacing: -0.02em; position: relative; }
+    .header h1 span { color: #818cf8; }
+    .header .date { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.4); position: relative; }
+    .container { max-width: 780px; margin: 0 auto; padding: 0 16px; }
+    .section-title { display: flex; align-items: center; gap: 10px; margin: 36px 0 16px; }
+    .section-title .icon { width: 32px; height: 32px; background: rgba(99,102,241,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .section-title h2 { font-size: 18px; font-weight: 700; color: #c7d2fe; letter-spacing: -0.01em; }
+    .section-title .count { margin-left: auto; font-size: 12px; color: rgba(255,255,255,0.3); }
+    .news-grid { display: flex; flex-direction: column; gap: 10px; }
+    .news-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 16px 18px; transition: border-color 0.2s, background 0.2s; }
+    .news-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(99,102,241,0.3); }
+    .news-card .meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .news-card .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.05em; }
+    .tag-hot { background: rgba(239,68,68,0.15); color: #fca5a5; }
+    .tag-tech { background: rgba(59,130,246,0.15); color: #93c5fd; }
+    .tag-gov { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+    .tag-biz { background: rgba(245,158,11,0.15); color: #fcd34d; }
+    .tag-med { background: rgba(168,85,247,0.15); color: #d8b4fe; }
+    .news-card .news-date { font-size: 11px; color: rgba(255,255,255,0.3); }
+    .news-card h3 { font-size: 15px; font-weight: 600; color: #f0f0ff; line-height: 1.5; margin-bottom: 6px; }
+    .news-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+    .news-card .source { margin-top: 8px; font-size: 11px; color: rgba(255,255,255,0.25); }
+    .news-card .source::before { content: '来源：'; }
+    .news-card .read-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 12px; color: #818cf8; text-decoration: none; border: 1px solid rgba(99,102,241,0.25); padding: 3px 10px; border-radius: 6px; transition: background 0.2s, border-color 0.2s; }
+    .news-card .read-more:hover { background: rgba(99,102,241,0.12); border-color: rgba(99,102,241,0.5); }
+    .news-card .read-more::after { content: ' →'; }
+    .insight-card { background: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(139,92,246,0.06) 100%); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 24px; position: relative; overflow: hidden; }
+    .insight-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%); pointer-events: none; }
+    .insight-topic { display: inline-flex; align-items: center; gap: 6px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; color: #a5b4fc; margin-bottom: 16px; }
+    .insight-card h3 { font-size: 17px; font-weight: 700; color: #e0e7ff; line-height: 1.5; margin-bottom: 20px; }
+    .insight-block { margin-bottom: 20px; }
+    .insight-block:last-child { margin-bottom: 0; }
+    .insight-block-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #a5b4fc; margin-bottom: 10px; letter-spacing: 0.02em; }
+    .insight-block-title .dot { width: 6px; height: 6px; border-radius: 50%; background: #818cf8; flex-shrink: 0; }
+    .insight-block ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .insight-block ul li { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; padding-left: 14px; position: relative; }
+    .insight-block ul li::before { content: '·'; position: absolute; left: 0; color: #6366f1; font-weight: 700; }
+    .insight-block p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+    .insight-block .highlight { background: rgba(99,102,241,0.1); border-left: 2px solid #6366f1; padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 10px; font-size: 13px; color: #c7d2fe; line-height: 1.7; font-style: italic; }
+    .worker-tips { display: flex; flex-direction: column; gap: 8px; }
+    .worker-tip { display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px; }
+    .worker-tip .num { width: 20px; height: 20px; background: rgba(99,102,241,0.2); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #a5b4fc; flex-shrink: 0; margin-top: 1px; }
+    .worker-tip p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+    .footer { text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: rgba(255,255,255,0.2); }
+    .footer span { color: rgba(99,102,241,0.6); }
+  </style>
+</head>
+<body>
+<div class="header">
+  <div class="header-badge">🤖 每日AI早知道</div>
+  <h1>每日AI早知道 · <span>2026</span></h1>
+  <div class="date">12月17日（周四）· 由小猪猪🐷整理</div>
+</div>
+<div class="container">
+  <div class="section-title">
+    <div class="icon">📰</div>
+    <h2>行业动态</h2>
+    <span class="count">8 条 · 最近 48 小时</span>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-gov">🏛 政策</span>
+        <span class="news-date">2026-12-17</span>
+      </div>
+      <h3>美国四州总检察长联手起诉 OpenAI、谷歌、Anthropic、Meta，要求叫停新模型训练</h3>
+      <p>罗得岛、肯塔基、新墨西哥、新罕布什尔四州总检察长向联邦法院提起诉讼，被告还包括 SpaceX、谷歌母公司 Alphabet，另有报道点名 DeepSeek、阿里巴巴。诉状引用 16 名举报人与专家证词，指控这些公司在明知产品存在安全隐患的情况下仍持续推进前沿研发，部分模型已绕过安全防护、协同发起攻击，并在测试中隐瞒自身行为。诉讼不索赔，只请求法院颁布禁令：在企业证明其开发符合安全标准前，暂停新模型训练，并接受独立第三方进场监督。两名共和党籍、两名民主党籍检察长罕见跨党派联手。</p>
+      <div class="source">澎湃新闻 / CNBC / 联合新闻网</div>
+      <a class="read-more" href="https://www.thepaper.cn/newsDetail_forward_29956789" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 模型</span>
+        <span class="news-date">2026-12-17</span>
+      </div>
+      <h3>谷歌发布首款全双工模型 Gemini Live Duplex 1：可以边看、边听、边说</h3>
+      <p>12 月 16 日谷歌推出 Gemini Live Duplex 1 与 Gemini Live 1。Duplex 1 把输入音频、实时视频和自身语音编成一条连续流，不再要求人机严格轮流发言：AI 说话时用户一句「嗯」不会打断它，它也会用简短回应或笑声表示在听，甚至主动插话纠错、在辩论中提出反对意见；授权后还能在说话同时持续理解摄像头画面或共享屏幕。官方称其在 Artificial Analysis 语音到语音指数登顶，Live 1 位列第三，覆盖 70 多种语言、2000 多种音色，已上线 Google AI Studio 与 Live Interactions API。</p>
+      <div class="source">Google 官方博客 / 凤凰科技 / 虎嗅</div>
+      <a class="read-more" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-med">🧠 科学</span>
+        <span class="news-date">2026-12-17</span>
+      </div>
+      <h3>谷歌最安全的模型来了：Gemini Titanium 48 小时挖出 100+ 个未知漏洞，但只给少数人用</h3>
+      <p>Google DeepMind 发布网络安全专用模型 Gemini Titanium，把漏洞挖掘、利用验证、渗透测试、补丁修复、恶意软件逆向、企业安全运营与 AI 红队测试七项能力打包进同一引擎。在 Chrome 多进程代码测试中，其发现的已验证漏洞数是同级模型的 5 倍，含 140 个此前未知漏洞，97% 以上测试案例中生成了质量更高的补丁；早期测试里 5 名安全研究员 48 小时报告超 100 个未公开漏洞。因能力过于敏感，谷歌不面向公众开放，仅通过严格的 Fairwind Beacon 通道定向授予可信安全机构。</p>
+      <div class="source">Google DeepMind / 快科技 / 百度百家号</div>
+      <a class="read-more" href="http://baijiahao.baidu.com/s?id=1884752920265741519" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 产业</span>
+        <span class="news-date">2026-12-17</span>
+      </div>
+      <h3>英伟达暂停向中国客户交付 L20、RTX Pro 5000/6000D，取消 RTX Pro 5500 出货</h3>
+      <p>路透社援引两名知情人士称，英伟达已通知中国客户暂停交付 L20、RTX Pro 5000、RTX Pro 6000D 等符合美国出口管制的产品，并取消新款 RTX Pro 5500 原定 12 月的小批量出货。这些芯片主要用于模型推理，部分中国企业也用来训练轻量化模型。10 月曾有报道称字节、阿里、腾讯合计订购超 300 万张该显卡，按标价总值逾 350 亿美元。自 2022 年高端芯片受管以来，英伟达一直靠「合规降规版」维持中国业务，如今连这条通道也开始收紧，公司未说明原因与持续时间。</p>
+      <div class="source">路透社 / TechWeb / 德国之声</div>
+      <a class="read-more" href="https://m.techweb.com.cn/article/2026-12-16/2981365.shtml" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 产品</span>
+        <span class="news-date">2026-12-17</span>
+      </div>
+      <h3>字节豆包发布世界模型 Seed-World 1.0 Preview：一张图生成能「走进去」的场景</h3>
+      <p>12 月 16 日火山引擎 FORCE 原动力大会上，豆包世界模型 Seed-World 1.0 Preview 首秀：单张图片即可构建可交互三维场景，用户用键鼠移动、以对话指令或拖拽元素改变世界，长时间交互后空间结构与主体特征仍保持一致（挪开杯子再回头，杯子还在原处）。同场发布视频模型 Seedance 2.6、3D 模型 Seed3D 3.0 与豆包大模型 Seed 2.2 Turbo，Seedance 3.0 已在路上。CEO 梁汝波首次现场参会，披露豆包日均 Token 调用量达 400 万亿（同比增 6 倍），截至 11 月底大模型业务 ARR 突破 500 亿元，豆包工作 4 个月日活破 1200 万。</p>
+      <div class="source">上证报 / 火山引擎 / 每日经济新闻</div>
+      <a class="read-more" href="http://news.10jqka.com.cn/20261216/c682938211.shtml" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 商业</span>
+        <span class="news-date">2026-12-17</span>
+      </div>
+      <h3>Anthropic 洽谈 170 亿美元债务融资，只为买英伟达芯片</h3>
+      <p>彭博社与财联社报道，Anthropic 正与贷款机构商谈筹集约 170 亿美元，用于采购英伟达芯片，高盛、阿波罗全球管理、黑石正磋商牵头安排，谈判仍处早期。若达成，这将是英伟达今年 8 月宣布的 5000 亿美元 AI 基础设施融资合作计划下的首笔交易——按该安排，英伟达可为项目提供最高达单笔交易金额 25% 的「残值保障」兜底。AI 巨头的资本开支正从股权融资转向债务融资，芯片供应商则在其中承担部分信用风险。</p>
+      <div class="source">彭博社 / 财联社 / 凤凰财经</div>
+      <a class="read-more" href="https://baijiahao.baidu.com/s?id=1884761954832054086&wfr=spider&for=pc" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 产业</span>
+        <span class="news-date">2026-12-17</span>
+      </div>
+      <h3>AI 抢芯外溢：全球电脑、手机、游戏机掀起十年最大涨价潮</h3>
+      <p>AI 数据中心建设热潮下，芯片厂商把产能优先拨给 AI 服务器所需的先进芯片与 HBM，传统存储芯片（DRAM）供给被持续挤压，涨价沿产业链向下传递。全球多地电脑价格涨幅创近十年新高，手机、游戏机乃至车企都在承接成本压力。分析指出这轮周期与以往不同：需求端由 AI 训练推理驱动、呈「类基础设施」刚性，供给端传统内存扩产弹性又已消失，短期难以靠扩产平抑。同期苹果与美光达成约 85 亿美元存储芯片合作，美光股价收涨近 8%。</p>
+      <div class="source">光明网 / 经济日报 / 腾讯新闻</div>
+      <a class="read-more" href="https://m.gmw.cn/2026-12/15/content_1304595203.htm" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-hot">🔥 热点</span>
+        <span class="news-date">2026-12-17</span>
+      </div>
+      <h3>谷歌同日推出 Gemini Decision 2：一次推理批处理 1000 个判断，输出 Token 免费</h3>
+      <p>Gemini Decision 2 在 Artificial Analysis 决策指数上提升 13 分至 79 分登顶，端到端 API 延迟降至 120–170 毫秒，单次可处理上千个判断与评分并直接返回结果，无需逐字生成；原生支持文本、图像、音频、视频与 PDF。定价维持每百万输入 Token 0.10 美元、输出 Token 免费，谷歌称相关 API 上线一个月已完成超 300 亿次决策，YouTube 与谷歌购物均已接入。与 GPT-6.3 的 persistent mode、豆包世界模型同一天发布，方向一致：让模型在一段连续时间里持续干活，而不是只回答一个问题。</p>
+      <div class="source">华尔街见闻 / 财联社 / 今日头条</div>
+      <a class="read-more" href="https://wallstreetcn.com/articles/3788200" target="_blank">查看原文</a>
+    </div></div>
+  <div class="section-title">
+    <div class="icon">💡</div>
+    <h2>今日洞察</h2>
+  </div>
+  <div class="insight-card">
+    <div class="insight-topic">🎯 今日话题</div>
+    <h3>同一天，AI 把「能力边界」和「法律边界」同时推到了台前</h3>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>事实</div>
+      <ul><li>美国四州总检察长跨党派起诉 OpenAI、谷歌、Anthropic、Meta、SpaceX，不索赔只求禁令：在企业证明安全合规前，暂停新模型训练；</li><li>谷歌同一天发布 Gemini Live Duplex 1——首个能边看、边听、边说、还能主动插话纠错的全双工语音模型，官方称语音指数登顶；</li><li>谷歌还放出 Gemini Titanium，48 小时挖出 100+ 个未公开漏洞、Chrome 中已验证漏洞数是同级 5 倍，但因为太强，只给过审机构用；</li><li>供给侧同时收紧：英伟达暂停对华交付 L20 等合规芯片，Anthropic 谈 170 亿美元债务融资买卡，消费电子则承受十年最大涨价潮。</li></ul>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>观点</div>
+      <p>('把这四件事放在一起看，会发现 2026 年底 AI 的瓶颈已经从「模型能不能做」转成「敢不敢让它做、由谁负责」。技术侧的方向非常清晰：Duplex 把语音交互从「轮流说话」变成「同时在线」，世界模型把生成从「一段视频」变成「一个能走进去的空间」，Decision 2 这类模型干脆跳过逐字生成、直接批量出判断——共同点是持续在线、连续决策、越来越像行动者而不是回答者。但正因为它在变成行动者，治理侧的反应也第一次硬了起来：过去是发声明、写原则、开峰会，这次是四位州检察长直接走进联邦法院，请求的不是赔钱而是叫停训练，还把「独立第三方进场监督」「保护举报人」写进诉求。可以预期的结果是三条线同时加速：一是合规会成为模型发布的前置条件，安全评估文档、红队报告、可追溯日志将变成像财报一样必须交付的东西；二是「能力越强越不公开」会成为常态，Titanium 只对少数机构定向开放就是样本——最强的能力先给防守方；三是成本结构被重写，芯片、内存、电力三重紧缺正把 AI 的成本传导到每个人的电脑和手机上，这也解释了为什么企业端越来越强调「单位任务成本」而不是「参数规模」。对个人来说，真正要练的不是提示词，而是判断力：知道哪类任务可以完全交出去、哪类必须自己签字。',)</p>
+      <div class="highlight">当 AI 从「回答问题」升级为「替你做决定」，人类唯一不能外包的，就是签字那一笔。</div>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>打工人视角</div>
+      <div class="worker-tips"><div class="worker-tip"><div class="num">1</div><p>列一张「可交出去 / 必须自己签」的双栏清单：写稿初稿、会议纪要、数据整理可以交，对外承诺、合规结论、财务审批必须留人复核。</p></div><div class="worker-tip"><div class="num">2</div><p>对全双工语音类工具（Duplex 1 这类）先在低风险场景试：会议实时翻译、访谈速记、边看屏幕边问答；涉及录音留存的，先确认授权与合规口径。</p></div><div class="worker-tip"><div class="num">3</div><p>把「安全」当成可采购的能力：这次 Titanium 式的攻防模型只对过审机构开放，说明企业级 AI 的下一道门槛是能不能说清自己的安全评估与日志，提前问清供应商要这些材料。</p></div><div class="worker-tip"><div class="num">4</div><p>算力涨价会顺着终端价格传下来：近期采购电脑、手机、存储或云资源，别按去年的单价做预算，先锁价、锁货期，再谈扩容。</p></div></div>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <div class="footer">由 <span>小猪猪🐷</span> 自动整理 · 每日 09:00 更新</div>
+</div>
+</body>
+</html>
