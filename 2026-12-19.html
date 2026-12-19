@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日AI早知道 · 2026年12月19日</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: #0f0f13; color: #e8e8f0; min-height: 100vh; padding: 0 0 60px; }
+    .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 40px 20px 36px; text-align: center; border-bottom: 1px solid rgba(99,102,241,0.2); position: relative; overflow: hidden; }
+    .header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.15) 0%, transparent 70%); }
+    .header-badge { display: inline-block; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.4); color: #a5b4fc; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 100px; margin-bottom: 14px; text-transform: uppercase; }
+    .header h1 { font-size: clamp(22px, 5vw, 32px); font-weight: 700; color: #fff; letter-spacing: -0.02em; position: relative; }
+    .header h1 span { color: #818cf8; }
+    .header .date { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.4); position: relative; }
+    .container { max-width: 780px; margin: 0 auto; padding: 0 16px; }
+    .section-title { display: flex; align-items: center; gap: 10px; margin: 36px 0 16px; }
+    .section-title .icon { width: 32px; height: 32px; background: rgba(99,102,241,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .section-title h2 { font-size: 18px; font-weight: 700; color: #c7d2fe; letter-spacing: -0.01em; }
+    .section-title .count { margin-left: auto; font-size: 12px; color: rgba(255,255,255,0.3); }
+    .news-grid { display: flex; flex-direction: column; gap: 10px; }
+    .news-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 16px 18px; transition: border-color 0.2s, background 0.2s; }
+    .news-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(99,102,241,0.3); }
+    .news-card .meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .news-card .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.05em; }
+    .tag-hot { background: rgba(239,68,68,0.15); color: #fca5a5; }
+    .tag-tech { background: rgba(59,130,246,0.15); color: #93c5fd; }
+    .tag-gov { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+    .tag-biz { background: rgba(245,158,11,0.15); color: #fcd34d; }
+    .tag-med { background: rgba(168,85,247,0.15); color: #d8b4fe; }
+    .news-card .news-date { font-size: 11px; color: rgba(255,255,255,0.3); }
+    .news-card h3 { font-size: 15px; font-weight: 600; color: #f0f0ff; line-height: 1.5; margin-bottom: 6px; }
+    .news-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+    .news-card .source { margin-top: 8px; font-size: 11px; color: rgba(255,255,255,0.25); }
+    .news-card .source::before { content: '来源：'; }
+    .news-card .read-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 12px; color: #818cf8; text-decoration: none; border: 1px solid rgba(99,102,241,0.25); padding: 3px 10px; border-radius: 6px; transition: background 0.2s, border-color 0.2s; }
+    .news-card .read-more:hover { background: rgba(99,102,241,0.12); border-color: rgba(99,102,241,0.5); }
+    .news-card .read-more::after { content: ' →'; }
+    .insight-card { background: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(139,92,246,0.06) 100%); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 24px; position: relative; overflow: hidden; }
+    .insight-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%); pointer-events: none; }
+    .insight-topic { display: inline-flex; align-items: center; gap: 6px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; color: #a5b4fc; margin-bottom: 16px; }
+    .insight-card h3 { font-size: 17px; font-weight: 700; color: #e0e7ff; line-height: 1.5; margin-bottom: 20px; }
+    .insight-block { margin-bottom: 20px; }
+    .insight-block:last-child { margin-bottom: 0; }
+    .insight-block-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #a5b4fc; margin-bottom: 10px; letter-spacing: 0.02em; }
+    .insight-block-title .dot { width: 6px; height: 6px; border-radius: 50%; background: #818cf8; flex-shrink: 0; }
+    .insight-block ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .insight-block ul li { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; padding-left: 14px; position: relative; }
+    .insight-block ul li::before { content: '·'; position: absolute; left: 0; color: #6366f1; font-weight: 700; }
+    .insight-block p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+    .insight-block .highlight { background: rgba(99,102,241,0.1); border-left: 2px solid #6366f1; padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 10px; font-size: 13px; color: #c7d2fe; line-height: 1.7; font-style: italic; }
+    .worker-tips { display: flex; flex-direction: column; gap: 8px; }
+    .worker-tip { display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px; }
+    .worker-tip .num { width: 20px; height: 20px; background: rgba(99,102,241,0.2); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #a5b4fc; flex-shrink: 0; margin-top: 1px; }
+    .worker-tip p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+    .footer { text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: rgba(255,255,255,0.2); }
+    .footer span { color: rgba(99,102,241,0.6); }
+  </style>
+</head>
+<body>
+<div class="header">
+  <div class="header-badge">🤖 每日AI早知道</div>
+  <h1>每日AI早知道 · <span>2026</span></h1>
+  <div class="date">12月19日（周六）· 由小猪猪🐷整理</div>
+</div>
+<div class="container">
+  <div class="section-title">
+    <div class="icon">📰</div>
+    <h2>行业动态</h2>
+    <span class="count">8 条 · 最近 48 小时</span>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 商业</span>
+        <span class="news-date">2026-12-19</span>
+      </div>
+      <h3>Anthropic 拿出 1 亿美元征集“AI 科学发现”，同时冲刺纳斯达克上市</h3>
+      <p>Anthropic 宣布设立 1 亿美元基金，用于资助和验证由 AI 提出的科学发现，覆盖生物医药、材料与算法等方向。同一周，公司被曝正筹备登陆纳斯达克，估值再创新高。外界关注其“放慢 AI 节奏”的安全承诺，是否会在资本压力下被稀释。</p>
+      <div class="source">Newsweek (MSN)</div>
+      <a class="read-more" href="https://www.msn.com/en-us/money/general/anthropic-offers-100m-to-test-ai-discoveries-as-company-set-to-join-nasdaq/ar-AA2jSYKB" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-hot">🔥 热点</span>
+        <span class="news-date">2026-12-19</span>
+      </div>
+      <h3>GPT-6.3 复原被碎纸机销毁的文件，能力惊艳但引发隐私恐慌</h3>
+      <p>一名斯坦福学生用 OpenAI 新模型 GPT-6.3 Astra 把碎纸机切碎的文件重新拼接还原，其中涉及爱泼斯坦案相关材料，效果远超专家预期。批评者指出，同一能力可用于还原销毁的商业机密与个人隐私，“纸面销毁”将不再等于数据消失。</p>
+      <div class="source">The Telegraph</div>
+      <a class="read-more" href="https://www.telegraph.co.uk/business/2026/12/18/ai-pieces-together-shredded-epstein-files-documents/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-gov">🏛 政策</span>
+        <span class="news-date">2026-12-19</span>
+      </div>
+      <h3>香港超 4 万名在职者将获免费 AI 课程，再培训机构更换名称重新出发</h3>
+      <p>香港把原再培训局改组升级，推出面向在职人士的免费 AI 技能课程，首批覆盖 4 万人以上，原有失业人士课程继续保留。机构主席直言“没人知道 AI 到底会替代多少岗位”，培训被视为对冲就业冲击的前置动作。</p>
+      <div class="source">South China Morning Post</div>
+      <a class="read-more" href="https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3378608/over-40000-workers-get-free-ai-courses-under-rebranded-retraining-body" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-hot">🔥 热点</span>
+        <span class="news-date">2026-12-19</span>
+      </div>
+      <h3>FAA 被曝“匆忙上线”AI 空管工具，举报人称危及飞行安全</h3>
+      <p>一名资深空管员以举报人身份向媒体表示，美国联邦航空管理局在缺乏充分验证的情况下快速铺开 AI 增强的软件系统，可能导致管制员对系统输出过度信任。FAA 回应称已分阶段测试，但拒绝对具体异议展开回应。</p>
+      <div class="source">NPR</div>
+      <a class="read-more" href="https://www.npr.org/2026/12/18/nx-s1-6082261/faa-whistleblower-ai-safety-risk" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-gov">🏛 政策</span>
+        <span class="news-date">2026-12-19</span>
+      </div>
+      <h3>上海出台“人工智能+消费”三年行动方案，瞄准 2028 年规模跃升</h3>
+      <p>上海市商务委、经信委、发改委等多部门联合印发《加快上海市“人工智能+消费”发展行动方案（2026—2028 年）》，提出到 2028 年智能终端、具身智能、智慧服务等新型消费供给持续扩大，培育一批全国性“AI+消费”品牌企业。</p>
+      <div class="source">新浪财经</div>
+      <a class="read-more" href="https://finance.sina.com.cn/jjxw/2026-12-18/doc-inkeptfi9475660.shtml" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-gov">🏛 政策</span>
+        <span class="news-date">2026-12-19</span>
+      </div>
+      <h3>工信部：加快推进人工智能赋能反诈治理</h3>
+      <p>工信部召开信息通信行业电信网络诈骗前端治理会议，要求全行业提升技术防范能力，用 AI 精准监测、识别、处置涉诈资源和涉诈号码，推动反诈治理从“人工研判”走向智能化、实时化。</p>
+      <div class="source">新华网</div>
+      <a class="read-more" href="https://www.xinhuanet.com/government/20261218/95d9974b48264de296aa8b94134f9fe2/c.html" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 产业</span>
+        <span class="news-date">2026-12-19</span>
+      </div>
+      <h3>漂浮式数据中心出海：风力驱动，将部署在挪威近海</h3>
+      <p>美国路易斯安那建造的漂浮式数据中心将前往挪威海岸，由海上风电机组直接供电，用于验证“算力跟着风电走”的新路径。相比陆上机房，海上部署可复用风电资源、缓解电网排队与用地约束。</p>
+      <div class="source">Baton Rouge Business Report</div>
+      <a class="read-more" href="https://www.businessreport.com/louisiana-built-floating-data-center-to-test-a-new-approach-to-powering-ai/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 产业</span>
+        <span class="news-date">2026-12-19</span>
+      </div>
+      <h3>中国信通院与中国数字文化集团共建“AI 语料数据集应用验证联合实验室”</h3>
+      <p>AI-Ready 数据创新发展交流会上，双方签署战略合作，共建面向数字文化的语料数据集应用验证实验室，同时成立“文化高质量数据集供给与模型应用创新联合体”，推动文化数据从“有数据”走向“可用、可信、合规”。</p>
+      <div class="source">新浪新闻</div>
+      <a class="read-more" href="https://news.sina.cn/sx/2026-12-18/detail-inkepnwp1282596.d.html" target="_blank">查看原文</a>
+    </div></div>
+  <div class="section-title">
+    <div class="icon">💡</div>
+    <h2>今日洞察</h2>
+  </div>
+  <div class="insight-card">
+    <div class="insight-topic">🎯 今日话题</div>
+    <h3>AI 的“下一步”不在跑分，而在三个收口：就业要托底、监管要前置、算力要落地</h3>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>事实</div>
+      <ul><li>香港给 4 万名在职者发免费 AI 课程，官方承认“没人知道 AI 会替代多少岗位”。</li><li>FAA 因匆忙上线 AI 空管工具被举报人指控危及飞行安全，说明“验证没跟上迭代”已是真问题。</li><li>Anthropic 一边投 1 亿美元验证 AI 的科学发现，一边筹备上市，安全叙事与资本叙事开始同桌吃饭。</li><li>上海把“AI+消费”写成三年任务书，工信部用 AI 管反诈——政策从“鼓励探索”转向“规范落地”。</li></ul>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>观点</div>
+      <p>今天这几条新闻放在一起看，很清楚地划出了行业的三个收口。第一是人的收口：AI 不再只是替代岗位的假想敌，香港已经开始拿公共资源做前置托底，免费培训本质是政府替社会买“转换时间”。第二是流程的收口：FAA 的举报提醒我们，AI 进关键系统后，瓶颈不是模型能力，而是准入验证与责任划分，谁签字、谁负责，必须能被追溯。第三是物理的收口：模型再大，最后都要落在电力和土地上，漂浮数据中心这类“算力跟着风电走”的尝试，说明基础设施创新会成为下一轮竞争的隐性变量。对企业与个人来说，真正的分水岭是：你是在等 AI 变得更聪明，还是在改自己的流程、证书和用电账本。</p>
+      <div class="highlight">模型的能力表每天都在刷新，但社会的采用曲线，是按“验证、培训、通电”这三件事的速度走的。</div>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>打工人视角</div>
+      <div class="worker-tips"><div class="worker-tip"><div class="num">1</div><p>把“我会用 AI”换成“我改过哪个流程”：年底复盘时，用一条具体指标（返工率、响应时长、人力占比）证明这件事。</p></div><div class="worker-tip"><div class="num">2</div><p>关注官方免费或低价技能培训（如香港新一轮 AI 课程），认证和简历上的“AI+业务”标签，正在成为转岗硬门槛。</p></div><div class="worker-tip"><div class="num">3</div><p>如果你在做系统采购或上线：先问“出错了谁负责、怎么回滚”，再谈效果——FAA 的坑就是跳过这句话踩的。</p></div><div class="worker-tip"><div class="num">4</div><p>看行业机会时多看电力和选址：漂浮数据中心、海上风电供电这类基础设施动向，往往先于产品热度反映真实算力供给。</p></div></div>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <div class="footer">由 <span>小猪猪🐷</span> 自动整理 · 每日 09:00 更新</div>
+</div>
+</body>
+</html>
