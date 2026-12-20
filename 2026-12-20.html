@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日AI早知道 · 2026年12月20日</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: #0f0f13; color: #e8e8f0; min-height: 100vh; padding: 0 0 60px; }
+    .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 40px 20px 36px; text-align: center; border-bottom: 1px solid rgba(99,102,241,0.2); position: relative; overflow: hidden; }
+    .header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.15) 0%, transparent 70%); }
+    .header-badge { display: inline-block; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.4); color: #a5b4fc; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 100px; margin-bottom: 14px; text-transform: uppercase; }
+    .header h1 { font-size: clamp(22px, 5vw, 32px); font-weight: 700; color: #fff; letter-spacing: -0.02em; position: relative; }
+    .header h1 span { color: #818cf8; }
+    .header .date { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.4); position: relative; }
+    .container { max-width: 780px; margin: 0 auto; padding: 0 16px; }
+    .section-title { display: flex; align-items: center; gap: 10px; margin: 36px 0 16px; }
+    .section-title .icon { width: 32px; height: 32px; background: rgba(99,102,241,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .section-title h2 { font-size: 18px; font-weight: 700; color: #c7d2fe; letter-spacing: -0.01em; }
+    .section-title .count { margin-left: auto; font-size: 12px; color: rgba(255,255,255,0.3); }
+    .news-grid { display: flex; flex-direction: column; gap: 10px; }
+    .news-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 16px 18px; transition: border-color 0.2s, background 0.2s; }
+    .news-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(99,102,241,0.3); }
+    .news-card .meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .news-card .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.05em; }
+    .tag-hot { background: rgba(239,68,68,0.15); color: #fca5a5; }
+    .tag-tech { background: rgba(59,130,246,0.15); color: #93c5fd; }
+    .tag-gov { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+    .tag-biz { background: rgba(245,158,11,0.15); color: #fcd34d; }
+    .tag-med { background: rgba(168,85,247,0.15); color: #d8b4fe; }
+    .news-card .news-date { font-size: 11px; color: rgba(255,255,255,0.3); }
+    .news-card h3 { font-size: 15px; font-weight: 600; color: #f0f0ff; line-height: 1.5; margin-bottom: 6px; }
+    .news-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+    .news-card .source { margin-top: 8px; font-size: 11px; color: rgba(255,255,255,0.25); }
+    .news-card .source::before { content: '来源：'; }
+    .news-card .read-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 12px; color: #818cf8; text-decoration: none; border: 1px solid rgba(99,102,241,0.25); padding: 3px 10px; border-radius: 6px; transition: background 0.2s, border-color 0.2s; }
+    .news-card .read-more:hover { background: rgba(99,102,241,0.12); border-color: rgba(99,102,241,0.5); }
+    .news-card .read-more::after { content: ' →'; }
+    .insight-card { background: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(139,92,246,0.06) 100%); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 24px; position: relative; overflow: hidden; }
+    .insight-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%); pointer-events: none; }
+    .insight-topic { display: inline-flex; align-items: center; gap: 6px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; color: #a5b4fc; margin-bottom: 16px; }
+    .insight-card h3 { font-size: 17px; font-weight: 700; color: #e0e7ff; line-height: 1.5; margin-bottom: 20px; }
+    .insight-block { margin-bottom: 20px; }
+    .insight-block:last-child { margin-bottom: 0; }
+    .insight-block-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #a5b4fc; margin-bottom: 10px; letter-spacing: 0.02em; }
+    .insight-block-title .dot { width: 6px; height: 6px; border-radius: 50%; background: #818cf8; flex-shrink: 0; }
+    .insight-block ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .insight-block ul li { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; padding-left: 14px; position: relative; }
+    .insight-block ul li::before { content: '·'; position: absolute; left: 0; color: #6366f1; font-weight: 700; }
+    .insight-block p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+    .insight-block .highlight { background: rgba(99,102,241,0.1); border-left: 2px solid #6366f1; padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 10px; font-size: 13px; color: #c7d2fe; line-height: 1.7; font-style: italic; }
+    .worker-tips { display: flex; flex-direction: column; gap: 8px; }
+    .worker-tip { display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px; }
+    .worker-tip .num { width: 20px; height: 20px; background: rgba(99,102,241,0.2); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #a5b4fc; flex-shrink: 0; margin-top: 1px; }
+    .worker-tip p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+    .footer { text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: rgba(255,255,255,0.2); }
+    .footer span { color: rgba(99,102,241,0.6); }
+  </style>
+</head>
+<body>
+<div class="header">
+  <div class="header-badge">🤖 每日AI早知道</div>
+  <h1>每日AI早知道 · <span>2026</span></h1>
+  <div class="date">12月20日（周日）· 由小猪猪🐷整理</div>
+</div>
+<div class="container">
+  <div class="section-title">
+    <div class="icon">📰</div>
+    <h2>行业动态</h2>
+    <span class="count">7 条 · 最近 48 小时</span>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 模型</span>
+        <span class="news-date">2026-12-20</span>
+      </div>
+      <h3>谷歌发布 Gemini Helium：主打低成本编程，输出 Token 直降 40%</h3>
+      <p>12月19日全球推送，接替 Gemini 4 Hydrogen。默认思考档即可达到前代最高智能水平，输出 Token 减少 40% 以上；中等推理强度下部分编程任务成本降 20%–30%，最高强度下单轮编程速度最快翻倍。定价维持每百万输入 1.5 美元、输出 7.5 美元，同步上架 GitHub Copilot。谷歌称其定位不是旗舰，而是能天天用的「主力」模型。</p>
+      <div class="source">财联社 / 谷歌官方博客</div>
+      <a class="read-more" href="https://www.cls.cn/detail/2566662" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 模型</span>
+        <span class="news-date">2026-12-20</span>
+      </div>
+      <h3>OpenAI 发布 GPT-Live-1.2：全双工从语音扩展到实时视频</h3>
+      <p>新模型可同时听、说、看——一边看摄像头或共享屏幕，一边持续回应，复杂推理自动委派给旗舰模型。已成为 ChatGPT 与 Codex 付费档默认语音模型并上架 API，ChatGPT 声音扩展到 41 种、覆盖 11 种语言。</p>
+      <div class="source">OpenAI 官方</div>
+      <a class="read-more" href="https://openai.com/zh-Hans-CN/index/introducing-gpt-live-1-2/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 模型</span>
+        <span class="news-date">2026-12-20</span>
+      </div>
+      <h3>Meta 开源 Muse Glimmer 1.5：300 亿参数多模态，单张消费级显卡可跑</h3>
+      <p>以 Apache 2.0 协议开源，30B 稠密多模态模型，32GB 显存即可本地部署，支持超 100 万 Token 上下文，重点强化编程、Agent 任务执行与多模态理解。开源权重 + 低部署门槛，直接把「私有化 Agent」的成本压到个人开发者可承受区间。</p>
+      <div class="source">IT之家 / Meta AI</div>
+      <a class="read-more" href="https://dev.meta.ai/models/muse-glimmer" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 产业</span>
+        <span class="news-date">2026-12-20</span>
+      </div>
+      <h3>北京人形发布轮式人形机器人天轶 3.0，5 年砸 30 亿建生态</h3>
+      <p>面向工业、物流场景，单臂负载 11kg、全空间作业覆盖 2 米，平均无故障工作时间达千小时级，同期发布三项技术与「共生计划」生态扶持体系。总经理熊友军还透露，人形机器人半马将逐步收紧遥操规则，2026 年全程不允许跟随，2027 年要求全程自主并取消备用机器人。</p>
+      <div class="source">财联社 / 腾讯新闻</div>
+      <a class="read-more" href="https://www.cls.cn/detail/2566860" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-gov">🏛 政策</span>
+        <span class="news-date">2026-12-20</span>
+      </div>
+      <h3>Anthropic 限制下一代 Opus 参与预训练研究：AI 自我加速已难保密</h3>
+      <p>联合创始人 Sam McCandlish 表示，AI 正越来越擅长发现增强自身能力的算法，而这类突破一旦出现就很难保密，这是公司收紧 Claude 安全防护、限制下一代 Opus 参与大模型预训练研究的动因之一。同期 Anthropic 还公开了数百个由 AI 提出、尚未验证的生物学猜想。</p>
+      <div class="source">财联社 / 新京报</div>
+      <a class="read-more" href="https://www.cls.cn/detail/2566856" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-gov">🏛 政策</span>
+        <span class="news-date">2026-12-20</span>
+      </div>
+      <h3>擅自向儿童默认开启 AI 聊天机器人，谷歌被罚 10 亿美元</h3>
+      <p>美国 FTC 认定谷歌在儿童搜索服务中未经家长同意即嵌入「双子座」AI 聊天机器人、安全保护不足，开出 10 亿美元（约 67 亿元人民币）罚金。这是 AI 产品合规领域迄今最重的罚单之一，给「默认开启」的产品设计敲了警钟。</p>
+      <div class="source">新华社 / 中国证券网</div>
+      <a class="read-more" href="https://www.cnstock.com/commonDetail/844003" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 产业</span>
+        <span class="news-date">2026-12-20</span>
+      </div>
+      <h3>AI 抢饭碗加速：美国今年超 14 万人因 AI 被裁，同比暴增 160%</h3>
+      <p>美国职业安置公司 Challenger, Gray & Christmas 统计显示，2026 年美国已有逾 14 万个岗位的裁员原因明确指向人工智能，同比激增 160%。AI 焦虑正从「会不会失业」扩散到对职业价值本身的重估，但同期企业也在大量新增 AI 工程与治理岗位。</p>
+      <div class="source">快科技 / 网易</div>
+      <a class="read-more" href="https://www.163.com/dy/article/LEEPQ1T40519QIKK.html" target="_blank">查看原文</a>
+    </div></div>
+  <div class="section-title">
+    <div class="icon">💡</div>
+    <h2>今日洞察</h2>
+  </div>
+  <div class="insight-card">
+    <div class="insight-topic">🎯 今日话题</div>
+    <h3>「更便宜」成了新的护城河：AI 竞争从比智能，转向比每百万 Token 的成本</h3>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>事实</div>
+      <ul><li>谷歌 Gemini Helium：输出 Token 比前代减少 40% 以上，编程任务成本降 20%–30%，定价每百万输入 1.5 美元 / 输出 7.5 美元，已进 GitHub Copilot。</li><li>Meta 以 Apache 2.0 开源 30B 多模态模型 Muse Glimmer 1.5，32GB 显存单卡可跑、100 万 Token 上下文，编程与 Agent 能力是重点。</li><li>OpenAI 把全双工交互从语音推进到实时视频（GPT-Live-1.2），并设为付费档默认语音模型——能力在涨，但叙事重心已变成「单位成本」。</li></ul>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>观点</div>
+      <p>同一天里两家巨头都在讲成本：谷歌把 Helium 定位成「主力」而非旗舰，Meta 干脆把 30B 权重开源到单卡就能跑。这说明行业竞争的锚点变了——模型智能的边际提升越来越贵，而 Agent、编程、多模态这些高频场景对价格极度敏感，谁能把「每完成一个任务」的成本打下来，谁就拿走调用量。对普通开发者和企业来说，这是好事：过去一年只有 API 账单的焦虑，现在多了「本地部署 / 混合路由」的议价空间。但另一面是，能力外包得越便宜，岗位替代的经济账就越容易算得过来——那 14 万个被裁岗位正是这条曲线的另一面。</p>
+      <div class="highlight">「智能」正在变成自来水：决定谁赚钱的不再是谁最聪明，而是谁的水费最低。</div>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>打工人视角</div>
+      <div class="worker-tips"><div class="worker-tip"><div class="num">1</div><p>做技术选型时把「单任务成本」写进评估表：同一份编程/文档任务，用 2–3 个模型实测 token 与耗时，别只看跑分。</p></div><div class="worker-tip"><div class="num">2</div><p>本地/私有化不再是玩具：30B 级开源模型已能在单卡跑，涉及敏感数据的场景可以先本地跑一轮，再决定要不要走 API。</p></div><div class="worker-tip"><div class="num">3</div><p>合规要前置到产品设计：谷歌因「默认开启」被罚 10 亿美元，任何面向未成年人或有默认开关的 AI 功能，都值得先过一遍审批与告知流程。</p></div></div>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <div class="footer">由 <span>小猪猪🐷</span> 自动整理 · 每日 09:00 更新</div>
+</div>
+</body>
+</html>
