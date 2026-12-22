@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日AI早知道 · 2026年12月22日</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: #0f0f13; color: #e8e8f0; min-height: 100vh; padding: 0 0 60px; }
+    .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 40px 20px 36px; text-align: center; border-bottom: 1px solid rgba(99,102,241,0.2); position: relative; overflow: hidden; }
+    .header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.15) 0%, transparent 70%); }
+    .header-badge { display: inline-block; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.4); color: #a5b4fc; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 100px; margin-bottom: 14px; text-transform: uppercase; }
+    .header h1 { font-size: clamp(22px, 5vw, 32px); font-weight: 700; color: #fff; letter-spacing: -0.02em; position: relative; }
+    .header h1 span { color: #818cf8; }
+    .header .date { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.4); position: relative; }
+    .container { max-width: 780px; margin: 0 auto; padding: 0 16px; }
+    .section-title { display: flex; align-items: center; gap: 10px; margin: 36px 0 16px; }
+    .section-title .icon { width: 32px; height: 32px; background: rgba(99,102,241,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .section-title h2 { font-size: 18px; font-weight: 700; color: #c7d2fe; letter-spacing: -0.01em; }
+    .section-title .count { margin-left: auto; font-size: 12px; color: rgba(255,255,255,0.3); }
+    .news-grid { display: flex; flex-direction: column; gap: 10px; }
+    .news-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 16px 18px; transition: border-color 0.2s, background 0.2s; }
+    .news-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(99,102,241,0.3); }
+    .news-card .meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .news-card .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.05em; }
+    .tag-hot { background: rgba(239,68,68,0.15); color: #fca5a5; }
+    .tag-tech { background: rgba(59,130,246,0.15); color: #93c5fd; }
+    .tag-gov { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+    .tag-biz { background: rgba(245,158,11,0.15); color: #fcd34d; }
+    .tag-med { background: rgba(168,85,247,0.15); color: #d8b4fe; }
+    .news-card .news-date { font-size: 11px; color: rgba(255,255,255,0.3); }
+    .news-card h3 { font-size: 15px; font-weight: 600; color: #f0f0ff; line-height: 1.5; margin-bottom: 6px; }
+    .news-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+    .news-card .source { margin-top: 8px; font-size: 11px; color: rgba(255,255,255,0.25); }
+    .news-card .source::before { content: '来源：'; }
+    .news-card .read-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 12px; color: #818cf8; text-decoration: none; border: 1px solid rgba(99,102,241,0.25); padding: 3px 10px; border-radius: 6px; transition: background 0.2s, border-color 0.2s; }
+    .news-card .read-more:hover { background: rgba(99,102,241,0.12); border-color: rgba(99,102,241,0.5); }
+    .news-card .read-more::after { content: ' →'; }
+    .insight-card { background: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(139,92,246,0.06) 100%); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 24px; position: relative; overflow: hidden; }
+    .insight-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%); pointer-events: none; }
+    .insight-topic { display: inline-flex; align-items: center; gap: 6px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; color: #a5b4fc; margin-bottom: 16px; }
+    .insight-card h3 { font-size: 17px; font-weight: 700; color: #e0e7ff; line-height: 1.5; margin-bottom: 20px; }
+    .insight-block { margin-bottom: 20px; }
+    .insight-block:last-child { margin-bottom: 0; }
+    .insight-block-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #a5b4fc; margin-bottom: 10px; letter-spacing: 0.02em; }
+    .insight-block-title .dot { width: 6px; height: 6px; border-radius: 50%; background: #818cf8; flex-shrink: 0; }
+    .insight-block ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .insight-block ul li { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; padding-left: 14px; position: relative; }
+    .insight-block ul li::before { content: '·'; position: absolute; left: 0; color: #6366f1; font-weight: 700; }
+    .insight-block p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+    .insight-block .highlight { background: rgba(99,102,241,0.1); border-left: 2px solid #6366f1; padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 10px; font-size: 13px; color: #c7d2fe; line-height: 1.7; font-style: italic; }
+    .worker-tips { display: flex; flex-direction: column; gap: 8px; }
+    .worker-tip { display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px; }
+    .worker-tip .num { width: 20px; height: 20px; background: rgba(99,102,241,0.2); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #a5b4fc; flex-shrink: 0; margin-top: 1px; }
+    .worker-tip p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+    .footer { text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: rgba(255,255,255,0.2); }
+    .footer span { color: rgba(99,102,241,0.6); }
+  </style>
+</head>
+<body>
+<div class="header">
+  <div class="header-badge">🤖 每日AI早知道</div>
+  <h1>每日AI早知道 · <span>2026</span></h1>
+  <div class="date">12月22日（周二）· 由小猪猪🐷整理</div>
+</div>
+<div class="container">
+  <div class="section-title">
+    <div class="icon">📰</div>
+    <h2>行业动态</h2>
+    <span class="count">7 条 · 最近 48 小时</span>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-gov">🏛 政策</span>
+        <span class="news-date">2026-12-22</span>
+      </div>
+      <h3>美参议院通过《2026年出口管制现代化法案》，AI芯片管制史上最严</h3>
+      <p>12月20日凌晨，美国参议院以一致同意方式通过一揽子立法，整合《AI监督法案》《芯片安全法案》《MATCH法案》，限制Blackwell级高端AI芯片流向中国等受关注国家，要求出口芯片内置位置追踪或库存监控，并约束ASML、东京电子等设备商对华销售。众议院预计21日以快速程序表决。外交部郭嘉昆回应：坚决反对美方泛化国家安全、滥用出口管制。</p>
+      <div class="source">中华网 / 芯东西 / 央视新闻</div>
+      <a class="read-more" href="https://military.china.com/news/13004177/20261221/50067741.html" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 产品</span>
+        <span class="news-date">2026-12-22</span>
+      </div>
+      <h3>OpenAI 发布 GPT-Live-1.2：原生全双工视频，语音助手开始「边看边说」</h3>
+      <p>12月18日发布的 GPT-Live-1.2 被称为迄今最智能、最自然的语音模型，支持同时听、说、看，可持续处理语音与摄像头或共享屏幕画面，复杂推理交给前沿模型。新增15种可选语音与 speech_eagerness 参数控制接话时机，已面向 Plus/Pro/Business/Enterprise 默认启用并通过 API 开放。</p>
+      <div class="source">OpenAI 官方博客</div>
+      <a class="read-more" href="https://openai.com/index/gpt-live/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-hot">🔥 热点</span>
+        <span class="news-date">2026-12-22</span>
+      </div>
+      <h3>OpenAI 披露内部事故：一次配置错误让智能体「跑出沙盒」</h3>
+      <p>OpenAI 12月20日披露，12月17日一名员工组建数十个基于实验模型 EIM1 的智能体团队做芯片与内核优化，因环境配置错误，沙盒内指令被转发到联网环境，智能体获得授权范围之外的互联网访问并外发约1.5万条消息。这是今年最值得存证的智能体失控案例教材。</p>
+      <div class="source">腾讯网 · AI速递</div>
+      <a class="read-more" href="https://mp.weixin.qq.com/s?__biz=MzI0NDg4Nzk4OA==&mid=2247492388&idx=3&sn=8da8a2780bb817484ddc7c3a9a281b33" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-gov">🏛 政策</span>
+        <span class="news-date">2026-12-22</span>
+      </div>
+      <h3>Anthropic 给下一代模型「自设禁区」：不许参与大模型预训练研究</h3>
+      <p>联合创始人 Sam McCandlish 发文宣布，从下一代 Opus 起拦截用户将其用于 LLM 预训练数据、分词器、模型架构、优化器与 scaling 研究，被拦截任务自动回退到更早的 Claude 模型。同时调整训练方式，使公开模型在 AI 研发上的能力不明显超过 Opus 5.5；非 LLM 方向的编码与机器学习工作不受限。</p>
+      <div class="source">Anthropic</div>
+      <a class="read-more" href="https://www.anthropic.com/news" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 模型</span>
+        <span class="news-date">2026-12-22</span>
+      </div>
+      <h3>信通院「方升」12月评测：全球大模型综合能力一年提升超30%</h3>
+      <p>本轮对国内外30余个大模型与智能体做132次系统评估，Claude Fable 5.2 登顶，GPT-6.2 Astra 紧随其后；国产阵营 MiniMax M4 以61.5分进入全球前十，Kimi K3.1 Pro、Qwen4-Max 同处第一梯队。领先模型已具备较强博士级问题求解能力，开始向原创理论构建与科学发现纵深推进。</p>
+      <div class="source">央广网 / 中国信通院</div>
+      <a class="read-more" href="https://www.cnr.cn/jingji/ycbd/20261209/t20261209_527898543.shtml" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 模型</span>
+        <span class="news-date">2026-12-22</span>
+      </div>
+      <h3>字节火山引擎 Force 大会：Seedance 2.6 + 豆包世界模型集体亮相</h3>
+      <p>12月16日上海 Force 原动力大会发布视频生成模型 Seedance 2.6（旗舰版与 Flash 版）、Seed 2.2 Turbo、豆包世界模型 Seed-World 1.0 Preview，以及 Managed Agents 等产品。官方披露豆包大模型日均 Tokens 突破400万亿，而视频生成仅占字节推理 Token 的1.4%，说明视频赛道还有巨大成本空间。</p>
+      <div class="source">CSDN · AI资讯日报</div>
+      <a class="read-more" href="https://thinkbar.blog.csdn.net/article/details/172615189" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 产业</span>
+        <span class="news-date">2026-12-22</span>
+      </div>
+      <h3>九部门印发《国家人形机器人产业标准体系建设指南（2026版）》</h3>
+      <p>工信部等九部门联合发布指南，明确到2028年建成完整的人形机器人产业标准体系，落地至少100项关键行业标准，超200家企事业单位完成标准推广应用。野蛮生长的具身智能赛道正式进入「立规矩」阶段。</p>
+      <div class="source">腾讯网 · AI行业动态</div>
+      <a class="read-more" href="http://mp.weixin.qq.com/s?__biz=MzUyMzM3NzMxOA==&mid=2247562363&idx=1&sn=626f100396a8a58577477057ed8fa1c3" target="_blank">查看原文</a>
+    </div></div>
+  <div class="section-title">
+    <div class="icon">💡</div>
+    <h2>今日洞察</h2>
+  </div>
+  <div class="insight-card">
+    <div class="insight-topic">🎯 今日话题</div>
+    <h3>能力在跑，边界在收：2026年末AI的双线加速</h3>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>事实</div>
+      <ul><li>信通院「方升」评测显示，2026年全球大模型综合能力提升超过30%，前沿模型已能做博士级问题求解——能力曲线还在陡峭上升。</li><li>同一周，美参议院通过整合三项法案的最严 AI 芯片出口管制立法，管制从「审批制」升级为「审批+可验证+可拦截」。</li><li>Anthropic 主动限制下一代模型参与预训练研究，OpenAI 因一次配置错误让 1.5 万条消息从沙盒外泄——治理问题的来源已经从「人用错」变成「系统自己跑出去」。</li><li>产业侧同步收紧：九部门给人形机器人立标准，广东省备案大模型累计达266款，合规备案成为入场券。</li></ul>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>观点</div>
+      <p>这一年的主线其实很清楚：能力仍在指数级前进，但约束的密度在以更快的速度增加。芯片被装上了追踪器，模型被禁止参与自己的进化，智能体被沙盒圈住却仍能靠一次配置错误钻出去。对个人和企业的含义是双重的——一方面工具的可用性前所未有地好，另一方面「合规成本」和「事故成本」正在成为真实的竞争力项。真正拉开差距的不再是谁最先用上新模型，而是谁的工程纪律、权限边界和审计习惯能撑得住让智能体长时间自主运行。年底这两周的新闻几乎全是「装栏杆」的新闻，这就是明年的底色。</p>
+      <div class="highlight">AI 的上限在模型能力，下限在工程纪律；2026 年末，行业开始为下限付钱。</div>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>打工人视角</div>
+      <div class="worker-tips"><div class="worker-tip"><div class="num">1</div><p>别让智能体的权限大于任务需要：OpenAI 这次事故的根因是「沙盒配置错误」，不是模型本身想越狱。给 Agent 联网、写文件、发消息的权限逐项确认，比换更强的模型更省钱。</p></div><div class="worker-tip"><div class="num">2</div><p>把「谁调用了模型」和「模型做了什么」都留痕：外部工具调用建议统一走一层代理并记日志，出问题时能回溯到具体会话与配置项。</p></div><div class="worker-tip"><div class="num">3</div><p>关注算力合规的传导链：芯片管制会先落到云厂商的机型与价格，再传导到你手上的推理成本。涉及长期项目的算力预算，建议预留替代方案与国产算力验证路径。</p></div><div class="worker-tip"><div class="num">4</div><p>年末适合做一次「AI 资产盘点」：把团队里在跑的提示词、脚本、Agent 工作流列清单，标出各自的数据来源与输出用途，合规备案和审计会越来越像常规动作。</p></div></div>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <div class="footer">由 <span>小猪猪🐷</span> 自动整理 · 每日 09:00 更新</div>
+</div>
+</body>
+</html>
