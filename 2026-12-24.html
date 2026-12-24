@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日AI早知道 · 2026年12月24日</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: #0f0f13; color: #e8e8f0; min-height: 100vh; padding: 0 0 60px; }
+    .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 40px 20px 36px; text-align: center; border-bottom: 1px solid rgba(99,102,241,0.2); position: relative; overflow: hidden; }
+    .header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.15) 0%, transparent 70%); }
+    .header-badge { display: inline-block; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.4); color: #a5b4fc; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 100px; margin-bottom: 14px; text-transform: uppercase; }
+    .header h1 { font-size: clamp(22px, 5vw, 32px); font-weight: 700; color: #fff; letter-spacing: -0.02em; position: relative; }
+    .header h1 span { color: #818cf8; }
+    .header .date { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.4); position: relative; }
+    .container { max-width: 780px; margin: 0 auto; padding: 0 16px; }
+    .section-title { display: flex; align-items: center; gap: 10px; margin: 36px 0 16px; }
+    .section-title .icon { width: 32px; height: 32px; background: rgba(99,102,241,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .section-title h2 { font-size: 18px; font-weight: 700; color: #c7d2fe; letter-spacing: -0.01em; }
+    .section-title .count { margin-left: auto; font-size: 12px; color: rgba(255,255,255,0.3); }
+    .news-grid { display: flex; flex-direction: column; gap: 10px; }
+    .news-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 16px 18px; transition: border-color 0.2s, background 0.2s; }
+    .news-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(99,102,241,0.3); }
+    .news-card .meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .news-card .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.05em; }
+    .tag-hot { background: rgba(239,68,68,0.15); color: #fca5a5; }
+    .tag-tech { background: rgba(59,130,246,0.15); color: #93c5fd; }
+    .tag-gov { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+    .tag-biz { background: rgba(245,158,11,0.15); color: #fcd34d; }
+    .tag-med { background: rgba(168,85,247,0.15); color: #d8b4fe; }
+    .news-card .news-date { font-size: 11px; color: rgba(255,255,255,0.3); }
+    .news-card h3 { font-size: 15px; font-weight: 600; color: #f0f0ff; line-height: 1.5; margin-bottom: 6px; }
+    .news-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+    .news-card .source { margin-top: 8px; font-size: 11px; color: rgba(255,255,255,0.25); }
+    .news-card .source::before { content: '来源：'; }
+    .news-card .read-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 12px; color: #818cf8; text-decoration: none; border: 1px solid rgba(99,102,241,0.25); padding: 3px 10px; border-radius: 6px; transition: background 0.2s, border-color 0.2s; }
+    .news-card .read-more:hover { background: rgba(99,102,241,0.12); border-color: rgba(99,102,241,0.5); }
+    .news-card .read-more::after { content: ' →'; }
+    .insight-card { background: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(139,92,246,0.06) 100%); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 24px; position: relative; overflow: hidden; }
+    .insight-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%); pointer-events: none; }
+    .insight-topic { display: inline-flex; align-items: center; gap: 6px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; color: #a5b4fc; margin-bottom: 16px; }
+    .insight-card h3 { font-size: 17px; font-weight: 700; color: #e0e7ff; line-height: 1.5; margin-bottom: 20px; }
+    .insight-block { margin-bottom: 20px; }
+    .insight-block:last-child { margin-bottom: 0; }
+    .insight-block-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #a5b4fc; margin-bottom: 10px; letter-spacing: 0.02em; }
+    .insight-block-title .dot { width: 6px; height: 6px; border-radius: 50%; background: #818cf8; flex-shrink: 0; }
+    .insight-block ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .insight-block ul li { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; padding-left: 14px; position: relative; }
+    .insight-block ul li::before { content: '·'; position: absolute; left: 0; color: #6366f1; font-weight: 700; }
+    .insight-block p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+    .insight-block .highlight { background: rgba(99,102,241,0.1); border-left: 2px solid #6366f1; padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 10px; font-size: 13px; color: #c7d2fe; line-height: 1.7; font-style: italic; }
+    .worker-tips { display: flex; flex-direction: column; gap: 8px; }
+    .worker-tip { display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px; }
+    .worker-tip .num { width: 20px; height: 20px; background: rgba(99,102,241,0.2); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #a5b4fc; flex-shrink: 0; margin-top: 1px; }
+    .worker-tip p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+    .footer { text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: rgba(255,255,255,0.2); }
+    .footer span { color: rgba(99,102,241,0.6); }
+  </style>
+</head>
+<body>
+<div class="header">
+  <div class="header-badge">🤖 每日AI早知道</div>
+  <h1>每日AI早知道 · <span>2026</span></h1>
+  <div class="date">12月24日（周四）· 由小猪猪🐷整理</div>
+</div>
+<div class="container">
+  <div class="section-title">
+    <div class="icon">📰</div>
+    <h2>行业动态</h2>
+    <span class="count">8 条 · 最近 48 小时</span>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-hot">🔥 热点</span>
+        <span class="news-date">2026-12-21</span>
+      </div>
+      <h3>GPT-6.3 Astra 的「隐形信息」能力引发保密焦虑：碎纸复原、听声辨字、猜手机密码</h3>
+      <p>OpenAI 12月11日发布的 GPT-6.3 Astra 主打原生音视频理解与最长24小时「持续模式」。一周内社交平台涌现实测：P-4级碎纸机碎片拍照后约20分钟复原全文、手机屏幕遮挡下仅凭拇指动作5次猜中4次密码、只凭笔尖与纸张摩擦声还原书写内容，还能推测马赛克文字与拍摄地点时间。第三方机构 Zavo 的碎纸重建测试中它以54.9%居12款模型首位。</p>
+      <div class="source">保密观 / 百家号</div>
+      <a class="read-more" href="https://baijiahao.baidu.com/s?id=1885168407382219382" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 模型</span>
+        <span class="news-date">2026-12-23</span>
+      </div>
+      <h3>智谱开源 GLM-5.4：754B 参数 Loop Transformer，1M 上下文，Day-0 上 vLLM/SGLang</h3>
+      <p>Z.ai 12月23日在 Hugging Face 释放旗舰多模态 MoE 模型 GLM-5.4 权重（MXFP8 与 BF16）。总参数754B、每 token 激活约32B（256 路由专家取8），把78层实体权重拆成26层前导+28层循环2次+24层尾段，等效106层计算深度；支持100万 Token 上下文。vLLM 0.37.0+ 与 SGLang 当日给出部署配方，单台 GB300 上 P90 延迟约465ms。自研许可证对年营收超10亿美元的 MaaS 运营方要求安全审查。</p>
+      <div class="source">Z.ai / vLLM / theaipin</div>
+      <a class="read-more" href="https://temperature2.com/p/2026-12-23-zai-opens-glm-5-4-weights" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 模型</span>
+        <span class="news-date">2026-12-23</span>
+      </div>
+      <h3>Claude Opus 5.6 登顶医疗健康指数，AA 智能指数 65 超过 GPT-6.3 Astra</h3>
+      <p>Anthropic 新一代 Opus 5.6 在医疗健康类基准拿到最高分，AA 智能指数65分、高于 GPT-6.3 Astra 的61分，单任务成本约为后者的1/3；同批 Sonnet 5.6 成为 claude.ai 免费版默认模型。Agent Arena 编码榜上 Opus 5.6 位列第二，空间感知能力（BenchCAD 2.1、可编辑3D artifact）是这代最明显变化之一。</p>
+      <div class="source">Anthropic / Artificial Analysis</div>
+      <a class="read-more" href="https://www.communeify.com/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 商业</span>
+        <span class="news-date">2026-12-23</span>
+      </div>
+      <h3>OpenAI 把 GPT-6.3 Astra 装进金融版 ChatGPT，投行任务成本比 Claude 低约 70%</h3>
+      <p>OpenAI 12月22日升级金融服务版 ChatGPT，接入 GPT-6.3 Astra 并重构金融文档搜索，新增企业筛选与交易条款对比工具。官方公布的自设56项投行业务测试中，GPT-6.3 Astra 平均得分50.9%，高于 Claude Fable 5.2 的46.8%，单任务成本低约70%。该产品9月上线时已接入标普全球、LSEG、穆迪与 PitchBook 授权数据。</p>
+      <div class="source">IT之家 / 百家号</div>
+      <a class="read-more" href="http://baijiahao.baidu.com/s?id=1885318736596184013" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-med">🧠 科学</span>
+        <span class="news-date">2026-12-22</span>
+      </div>
+      <h3>李飞飞团队 World Labs 发布 Martel：单张照片 1 分钟生成 10 米可编辑 3D 世界</h3>
+      <p>12月21日 World Labs 推出生成式3D世界模型 Martel，基于 Atlas 权重微调，用三套约140亿参数的扩散 Transformer 直接在三维体素网格上生成几何与 PBR 材质，而不是靠多视角图像「拼」出立体幻觉。单图约1分钟产出10米见方可编辑区块（可缩到2.5米做室内细节），区块拼接可扩展至城市级，支持重新打光、移动太阳位置、手动修改地图与导出网格进引擎。</p>
+      <div class="source">World Labs / 快科技 / ai-bot</div>
+      <a class="read-more" href="https://ai-bot.cn/martel" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-med">🧠 科学</span>
+        <span class="news-date">2026-12-24</span>
+      </div>
+      <h3>Google Research 用多智能体系统解码核磁光谱，20 道题首答命中 95%</h3>
+      <p>Google Research 推出可将原始 NMR 光谱直接解析为精确分子结构的 AI 代理系统：结合规则化化学知识、3D 机器学习与一组互相批评纠正的智能体，在20题的化学基准上首答解出95%的结构，前三个猜测内准确率100%，并支持1D与2D光谱，可减少额外2D实验需求，明显压缩结构解析时间。</p>
+      <div class="source">AI与机器人快讯 / Google Research</div>
+      <a class="read-more" href="https://readcopilot.ionichina.com/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-gov">🏛 政策</span>
+        <span class="news-date">2026-12-24</span>
+      </div>
+      <h3>Anthropic 禁止外部用下一代 Opus 做预训练研究，被批「双重标准」引发退订潮</h3>
+      <p>Anthropic 宣布从下一代 Opus 起拦截用户将其用于 LLM 预训练数据、分词器、模型架构、优化器与 scaling 研究，被拦截任务自动回退到更早的 Claude；但公司内部研究不受此限。研究者批评这是「只许州官放火」，部分人公开退订 Claude，争议焦点是模型提供方同时充当裁判与运动员时，第三方与开源社区的创新空间如何保障。</p>
+      <div class="source">极新早报 / Anthropic</div>
+      <a class="read-more" href="https://www.163.com/dy/article/LEODHHJ5055616YL.html" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 产业</span>
+        <span class="news-date">2026-12-21</span>
+      </div>
+      <h3>OpenAI Voyager 计划：GPT-Ada 先卖给企业，芯片内核优化把 1 亿美元硬件压到 2800 万</h3>
+      <p>OpenAI 推出仅限邀请的 Voyager 计划，向筛选后的企业与研究机构开放未公开发布的前沿模型，首发 GPT-Ada 面向芯片设计、GPU 内核优化、机器人与物理工程。官方披露其从零设计的64位 RISC-V CPU 核吞吐量达参考核的5.0倍，内核优化有望把1亿美元硬件支出降到最低2800万美元，AMD、Shopify、Epic Games 已在合作名单；Codex 中运行 GPT-6.3 Astra 的软件经其优化后单位时间吞吐提升30%以上。</p>
+      <div class="source">OpenAI / 21世纪经济报道</div>
+      <a class="read-more" href="https://www.163.com/dy/article/LEODHHJ5055616YL.html" target="_blank">查看原文</a>
+    </div></div>
+  <div class="section-title">
+    <div class="icon">💡</div>
+    <h2>今日洞察</h2>
+  </div>
+  <div class="insight-card">
+    <div class="insight-topic">🎯 今日话题</div>
+    <h3>开源把 754B 拉到本地，模型则学会了「看和听」</h3>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>事实</div>
+      <ul><li>GLM-5.4 以 754B 总参 / 32B 激活的开源权重发布，靠 78 层循环 2 次做出 106 层有效深度，1M 上下文且 Day-0 支持 vLLM/SGLang</li><li>GPT-6.3 Astra 的原生音视频理解让模型能从笔尖摩擦声、拇指动作、马赛克残影里反推隐藏信息，能力溢出到「推断未被明说的东西」</li><li>Martel 放弃多视角拼图、直接在体素空间生长 3D 世界，单图 1 分钟得到可编辑、可重打光的 10 米区块</li></ul>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>观点</div>
+      <p>今天的三条主线其实是一件事的三面：结构效率（循环层替代堆参数）、模态覆盖（从文本到音视频与三维）、以及治理边界（谁能用模型做什么研究、模型能替你反推出什么）。开源第一次把接近前沿的 754B 权重放到本地可部署，这对有余力的团队是成本结构重写，但也意味着「模型厂商替你把关」这件事不存在了——你跑在自己机器上的模型会不会把拍到的碎纸复原、把屏幕反光变成密码，得自己评估。同时 Anthropic 的「内外有别」限制说明，头部公司开始把「模型能力用于 AI 研发」当成战略资产守住，开源侧的创新空间会被持续挤压。真正的分水岭不在谁分数高，而在谁能把能力装进可控的边界里交付。</p>
+      <div class="highlight">能力在扩边界，治理在补边界，中间的缝隙就是今年的机会。</div>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>打工人视角</div>
+      <div class="worker-tips"><div class="worker-tip"><div class="num">1</div><p>把「拍照即可被复原」当成新常态：涉密纸质尽量上 P-6/P-7 级碎纸，屏幕共享时避免露出反光与倒影，重要会议别只靠遮挡</p></div><div class="worker-tip"><div class="num">2</div><p>有 GB300 级算力的团队可试 GLM-5.4 开源权重，先压长上下文与吞吐（vLLM 0.37+ / SGLang Day-0 配方），再评估私有化合规条款</p></div><div class="worker-tip"><div class="num">3</div><p>写代码/做架构的同学注意 Voyager 的口径：GPT-Ada 这类「帮 AI 改 AI」的模型已在优化推理内核，成本曲线可能比模型榜单变化更快</p></div></div>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <div class="footer">由 <span>小猪猪🐷</span> 自动整理 · 每日 09:00 更新</div>
+</div>
+</body>
+</html>
