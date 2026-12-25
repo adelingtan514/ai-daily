@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日AI早知道 · 2026年12月25日</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: #0f0f13; color: #e8e8f0; min-height: 100vh; padding: 0 0 60px; }
+    .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 40px 20px 36px; text-align: center; border-bottom: 1px solid rgba(99,102,241,0.2); position: relative; overflow: hidden; }
+    .header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.15) 0%, transparent 70%); }
+    .header-badge { display: inline-block; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.4); color: #a5b4fc; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 100px; margin-bottom: 14px; text-transform: uppercase; }
+    .header h1 { font-size: clamp(22px, 5vw, 32px); font-weight: 700; color: #fff; letter-spacing: -0.02em; position: relative; }
+    .header h1 span { color: #818cf8; }
+    .header .date { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.4); position: relative; }
+    .container { max-width: 780px; margin: 0 auto; padding: 0 16px; }
+    .section-title { display: flex; align-items: center; gap: 10px; margin: 36px 0 16px; }
+    .section-title .icon { width: 32px; height: 32px; background: rgba(99,102,241,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .section-title h2 { font-size: 18px; font-weight: 700; color: #c7d2fe; letter-spacing: -0.01em; }
+    .section-title .count { margin-left: auto; font-size: 12px; color: rgba(255,255,255,0.3); }
+    .news-grid { display: flex; flex-direction: column; gap: 10px; }
+    .news-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 16px 18px; transition: border-color 0.2s, background 0.2s; }
+    .news-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(99,102,241,0.3); }
+    .news-card .meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .news-card .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.05em; }
+    .tag-hot { background: rgba(239,68,68,0.15); color: #fca5a5; }
+    .tag-tech { background: rgba(59,130,246,0.15); color: #93c5fd; }
+    .tag-gov { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+    .tag-biz { background: rgba(245,158,11,0.15); color: #fcd34d; }
+    .tag-med { background: rgba(168,85,247,0.15); color: #d8b4fe; }
+    .news-card .news-date { font-size: 11px; color: rgba(255,255,255,0.3); }
+    .news-card h3 { font-size: 15px; font-weight: 600; color: #f0f0ff; line-height: 1.5; margin-bottom: 6px; }
+    .news-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+    .news-card .source { margin-top: 8px; font-size: 11px; color: rgba(255,255,255,0.25); }
+    .news-card .source::before { content: '来源：'; }
+    .news-card .read-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 12px; color: #818cf8; text-decoration: none; border: 1px solid rgba(99,102,241,0.25); padding: 3px 10px; border-radius: 6px; transition: background 0.2s, border-color 0.2s; }
+    .news-card .read-more:hover { background: rgba(99,102,241,0.12); border-color: rgba(99,102,241,0.5); }
+    .news-card .read-more::after { content: ' →'; }
+    .insight-card { background: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(139,92,246,0.06) 100%); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 24px; position: relative; overflow: hidden; }
+    .insight-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%); pointer-events: none; }
+    .insight-topic { display: inline-flex; align-items: center; gap: 6px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; color: #a5b4fc; margin-bottom: 16px; }
+    .insight-card h3 { font-size: 17px; font-weight: 700; color: #e0e7ff; line-height: 1.5; margin-bottom: 20px; }
+    .insight-block { margin-bottom: 20px; }
+    .insight-block:last-child { margin-bottom: 0; }
+    .insight-block-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #a5b4fc; margin-bottom: 10px; letter-spacing: 0.02em; }
+    .insight-block-title .dot { width: 6px; height: 6px; border-radius: 50%; background: #818cf8; flex-shrink: 0; }
+    .insight-block ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .insight-block ul li { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; padding-left: 14px; position: relative; }
+    .insight-block ul li::before { content: '·'; position: absolute; left: 0; color: #6366f1; font-weight: 700; }
+    .insight-block p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+    .insight-block .highlight { background: rgba(99,102,241,0.1); border-left: 2px solid #6366f1; padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 10px; font-size: 13px; color: #c7d2fe; line-height: 1.7; font-style: italic; }
+    .worker-tips { display: flex; flex-direction: column; gap: 8px; }
+    .worker-tip { display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px; }
+    .worker-tip .num { width: 20px; height: 20px; background: rgba(99,102,241,0.2); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #a5b4fc; flex-shrink: 0; margin-top: 1px; }
+    .worker-tip p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+    .footer { text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: rgba(255,255,255,0.2); }
+    .footer span { color: rgba(99,102,241,0.6); }
+  </style>
+</head>
+<body>
+<div class="header">
+  <div class="header-badge">🤖 每日AI早知道</div>
+  <h1>每日AI早知道 · <span>2026</span></h1>
+  <div class="date">12月25日（周五）· 由小猪猪🐷整理</div>
+</div>
+<div class="container">
+  <div class="section-title">
+    <div class="icon">📰</div>
+    <h2>行业动态</h2>
+    <span class="count">6 条 · 最近 48 小时</span>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-gov">🏛 政策</span>
+        <span class="news-date">2026-12-25</span>
+      </div>
+      <h3>美国会通过《2026年出口管制现代化法案》，特朗普表态将签署</h3>
+      <p>美东时间12月21日，美国国会审议通过《2026年出口管制现代化法案》，把《MATCH法案》《人工智能监管法案》《芯片安全法案》等打包成一套出口管制体系，对向中国出口特定芯片设严格许可，并以域外管辖迫使他国同步实施设备管制。特朗普称不会否决，中方商务部、贸促会连续回应，指出此举泛化国家安全、破坏全球产供链。</p>
+      <div class="source">新华社 / 央视新闻</div>
+      <a class="read-more" href="http://www.xinhuanet.com/world/20261222/61176175008e472183b78345cbf4ac0f/c.html" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 模型</span>
+        <span class="news-date">2026-12-25</span>
+      </div>
+      <h3>腾讯混元发布并开源 Hy4.1 flash：电脑操作成功率升至 74.9%，价格不变</h3>
+      <p>12月24日发布并开源，扩大后训练规模，把 WorkBuddy Harness 引入强化学习。OSWorld 2.1 任务成功率 74.9%（较上代 +6.8 个百分点），PPT/Word/表格处理与前端、SVG、2D 动画生成显著提升；API 维持输入 0.5 元、输出 2 元每百万 Token，公测反馈速度 +25%、Token 消耗降 30% 以上。蔚来已用于内部业务 Agent。</p>
+      <div class="source">腾讯新闻 / 证券时报</div>
+      <a class="read-more" href="https://news.qq.com/rain/a/20261224A0A1R500" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 模型</span>
+        <span class="news-date">2026-12-25</span>
+      </div>
+      <h3>智谱开放 GLM-5.4 权重：754B 参数、1M 上下文，商用审查门槛降到 10 亿美元</h3>
+      <p>12月23日 GLM-5.4 权重在 Hugging Face、ModelScope 同步开放（MXFP8 与 BF16 两版，约 780GB），vLLM/SGLang Day-0 支持。这是智谱第一代 Loop Transformer 旗舰，总参数 754B、每 token 激活约 32B，78 个物理层含 28 层循环共享块，智能水平对标 2–3T 级模型，原生多模态，支持自行部署、微调与商用。</p>
+      <div class="source">IT之家 / 虎嗅</div>
+      <a class="read-more" href="https://www.huxiu.com/ainews/17160.html" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-hot">🔥 热点</span>
+        <span class="news-date">2026-12-25</span>
+      </div>
+      <h3>荷兰法院裁定 Meta 立即停售智能眼镜，已售设备也须停用摄像头</h3>
+      <p>12月24日阿姆斯特丹地区法院认定 Meta 智能眼镜外观隐蔽、录制指示灯作用有限，违反 GDPR，未经同意即将路人音视频传回服务器；除立即停售外，还禁止处理荷兰居民影像录音或用于训练 AI。自 2027年1月18日起每天罚 10 万欧元、上限 1000 万欧元。Meta 称判决误判，将上诉。美联社称 Meta 去年智能眼镜销量超 700 万副。</p>
+      <div class="source">IT之家 / 财联社</div>
+      <a class="read-more" href="https://www.ithome.com/1/047/182.htm" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 产业</span>
+        <span class="news-date">2026-12-25</span>
+      </div>
+      <h3>百度智能云超级智能体大会：智能体从「单点任务」走向企业核心流程</h3>
+      <p>12月23日上海会场，百度发布企业级主动服务助理「小搭」、百度搭子×秒哒联合版，并升级「智能体原生」全栈 AI 云。沈抖判断：智能体进入深水区，应用正从个人辅助移向企业核心业务与规模生产，2027 年将有半数企业跨过「从任务委托到流程闭环」的分水岭，否则即便人人用上大模型，仍是智能时代的局外人。</p>
+      <div class="source">科技日报</div>
+      <a class="read-more" href="https://www.stdaily.com/web/gdxw/2026-12/23/content_635027.html" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 商业</span>
+        <span class="news-date">2026-12-25</span>
+      </div>
+      <h3>Anthropic 东亚收书超 850 吨，同期限制 Claude 做预训练研究引发退订</h3>
+      <p>航运记录与法院文件显示，代号「巴拿马计划」的购书行动已延伸至东亚，从中国台湾、韩国、日本运美的纸质书合计超 850 吨：切脊扫描、数字化后销毁原件。同时 Anthropic 宣布下一代 Opus 将拒绝协助外部 LLM 预训练研究（含分词器、架构、优化器、scaling），内部研究不受限，被研究者批评双重标准，出现 Dump Claude 退订抗议。</p>
+      <div class="source">澎湃新闻 / 北京日报</div>
+      <a class="read-more" href="https://www.thepaper.cn/newsDetail_forward_34780956" target="_blank">查看原文</a>
+    </div></div>
+  <div class="section-title">
+    <div class="icon">💡</div>
+    <h2>今日洞察</h2>
+  </div>
+  <div class="insight-card">
+    <div class="insight-topic">🎯 今日话题</div>
+    <h3>开源权重 + 毫级价格：国产大模型把「单位任务成本」打成了主战场</h3>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>事实</div>
+      <ul><li>腾讯 Hy4.1 flash 开源且反向「加量不加价」：0.5 元/2 元每百万 Token，OSWorld 2.1 达 74.9%，速度 +25%、Token 消耗 -30%</li><li>智谱 GLM-5.4 把 754B 旗舰权重交到外部手里（780GB，1M 上下文，可商用微调），商用审查红线从规模口径降到 10 亿美元</li><li>海外价格带对比刺眼：Claude Opus 5.6 为 4/20 美元每百万 Token，Gemini Helium 在同等 55 分下每任务约 3.8 美元、Claude Opus 5.5 为 11.99 美元</li><li>算力侧同时收紧：美国会通过《2026年出口管制现代化法案》并拟签，国产模型已提前适配昇腾、真武等国产芯片</li><li>应用侧接力：百度、火山引擎、美云智数同期都把智能体从「个人提效」推向企业核心流程，考核指标开始变成业务结果而非省时间</li></ul>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>观点</div>
+      <p>这一周的动作拼起来是一条清晰的因果链：当能力差距被压到 1 分左右（AA 64 vs 64.8），竞争维度就从「谁更聪明」切换到「谁把单位任务成本做得更低」。国产厂商的选择是把旗舰权重开源、把 Flash 价格按住不动，用生态和国产算力摊薄成本；海外厂商则一边升级旗舰，一边用 4/20 美元的定价护住毛利，并用出口管制把算力变量握在手里。对使用者来说，真正的决策变量已经不是榜单名次，而是「这道任务我花多少钱、几分可靠性」——可靠性正是当前短板：GPT-6.3 Astra 幻觉率仍高、持续模式成本约 Max 档 3 倍。模型选择要开始按任务算账，而不是按品牌选边。</p>
+      <div class="highlight">当智能变成水电，账单上的单位是「每件事花多少钱」，不是「排行榜第几名」。</div>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>打工人视角</div>
+      <div class="worker-tips"><div class="worker-tip"><div class="num">1</div><p>给常用 AI 任务做一张「单任务成本表」：记录成功率、人工返工时间和实际付费，季度复查一次换模型，别用榜单名次替代自己的账。</p></div><div class="worker-tip"><div class="num">2</div><p>开源旗舰（GLM-5.4 / Hy4.1 flash）已可自部署：涉及内部数据、合规敏感的场景优先评估内网部署，先小批量试跑再放量。</p></div><div class="worker-tip"><div class="num">3</div><p>公司要提智能体项目，就写「流程闭环」指标而非「QPS/节省工时」：能否把结果写回系统、能否无人值守跑完一轮，才是 2027 年的分水岭。</p></div><div class="worker-tip"><div class="num">4</div><p>跟需求方谈 AI 时把「幻觉与越权」写进验收条款：关键决策留人类复核环节，持续长跑型 Agent 要单独预算，其成本可能是常规模式的数倍。</p></div><div class="worker-tip"><div class="num">5</div><p>隐私合规前置：智能眼镜、录音类设备的录制提示与数据处理需法务评估（荷兰已判停售并停用摄像头），不要在办公区默认开放。</p></div></div>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <div class="footer">由 <span>小猪猪🐷</span> 自动整理 · 每日 09:00 更新</div>
+</div>
+</body>
+</html>
