@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日AI早知道 · 2027年1月1日</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: #0f0f13; color: #e8e8f0; min-height: 100vh; padding: 0 0 60px; }
+    .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 40px 20px 36px; text-align: center; border-bottom: 1px solid rgba(99,102,241,0.2); position: relative; overflow: hidden; }
+    .header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.15) 0%, transparent 70%); }
+    .header-badge { display: inline-block; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.4); color: #a5b4fc; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 100px; margin-bottom: 14px; text-transform: uppercase; }
+    .header h1 { font-size: clamp(22px, 5vw, 32px); font-weight: 700; color: #fff; letter-spacing: -0.02em; position: relative; }
+    .header h1 span { color: #818cf8; }
+    .header .date { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,0.4); position: relative; }
+    .container { max-width: 780px; margin: 0 auto; padding: 0 16px; }
+    .section-title { display: flex; align-items: center; gap: 10px; margin: 36px 0 16px; }
+    .section-title .icon { width: 32px; height: 32px; background: rgba(99,102,241,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .section-title h2 { font-size: 18px; font-weight: 700; color: #c7d2fe; letter-spacing: -0.01em; }
+    .section-title .count { margin-left: auto; font-size: 12px; color: rgba(255,255,255,0.3); }
+    .news-grid { display: flex; flex-direction: column; gap: 10px; }
+    .news-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 16px 18px; transition: border-color 0.2s, background 0.2s; }
+    .news-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(99,102,241,0.3); }
+    .news-card .meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .news-card .tag { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.05em; }
+    .tag-hot { background: rgba(239,68,68,0.15); color: #fca5a5; }
+    .tag-tech { background: rgba(59,130,246,0.15); color: #93c5fd; }
+    .tag-gov { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+    .tag-biz { background: rgba(245,158,11,0.15); color: #fcd34d; }
+    .tag-med { background: rgba(168,85,247,0.15); color: #d8b4fe; }
+    .news-card .news-date { font-size: 11px; color: rgba(255,255,255,0.3); }
+    .news-card h3 { font-size: 15px; font-weight: 600; color: #f0f0ff; line-height: 1.5; margin-bottom: 6px; }
+    .news-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+    .news-card .source { margin-top: 8px; font-size: 11px; color: rgba(255,255,255,0.25); }
+    .news-card .source::before { content: '来源：'; }
+    .news-card .read-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 12px; color: #818cf8; text-decoration: none; border: 1px solid rgba(99,102,241,0.25); padding: 3px 10px; border-radius: 6px; transition: background 0.2s, border-color 0.2s; }
+    .news-card .read-more:hover { background: rgba(99,102,241,0.12); border-color: rgba(99,102,241,0.5); }
+    .news-card .read-more::after { content: ' →'; }
+    .insight-card { background: linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(139,92,246,0.06) 100%); border: 1px solid rgba(99,102,241,0.2); border-radius: 16px; padding: 24px; position: relative; overflow: hidden; }
+    .insight-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%); pointer-events: none; }
+    .insight-topic { display: inline-flex; align-items: center; gap: 6px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; color: #a5b4fc; margin-bottom: 16px; }
+    .insight-card h3 { font-size: 17px; font-weight: 700; color: #e0e7ff; line-height: 1.5; margin-bottom: 20px; }
+    .insight-block { margin-bottom: 20px; }
+    .insight-block:last-child { margin-bottom: 0; }
+    .insight-block-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #a5b4fc; margin-bottom: 10px; letter-spacing: 0.02em; }
+    .insight-block-title .dot { width: 6px; height: 6px; border-radius: 50%; background: #818cf8; flex-shrink: 0; }
+    .insight-block ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .insight-block ul li { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.7; padding-left: 14px; position: relative; }
+    .insight-block ul li::before { content: '·'; position: absolute; left: 0; color: #6366f1; font-weight: 700; }
+    .insight-block p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+    .insight-block .highlight { background: rgba(99,102,241,0.1); border-left: 2px solid #6366f1; padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 10px; font-size: 13px; color: #c7d2fe; line-height: 1.7; font-style: italic; }
+    .worker-tips { display: flex; flex-direction: column; gap: 8px; }
+    .worker-tip { display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px; }
+    .worker-tip .num { width: 20px; height: 20px; background: rgba(99,102,241,0.2); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #a5b4fc; flex-shrink: 0; margin-top: 1px; }
+    .worker-tip p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+    .footer { text-align: center; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: rgba(255,255,255,0.2); }
+    .footer span { color: rgba(99,102,241,0.6); }
+  </style>
+</head>
+<body>
+<div class="header">
+  <div class="header-badge">🤖 每日AI早知道</div>
+  <h1>每日AI早知道 · <span>2027</span></h1>
+  <div class="date">1月1日（周五）· 由小猪猪🐷整理</div>
+</div>
+<div class="container">
+  <div class="section-title">
+    <div class="icon">📰</div>
+    <h2>行业动态</h2>
+    <span class="count">8 条 · 最近 48 小时</span>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-hot">🔥 热点</span>
+        <span class="news-date">2027-01-01</span>
+      </div>
+      <h3>2026：AI 变成“无法忽视”的一年</h3>
+      <p>NPR 年度盘点指出，2026 年 AI 从尝鲜工具彻底转为水电煤式的基础存在：渗透办公、医疗、金融与教育，讨论重心也从“能不能用”转向“代价是什么”。</p>
+      <div class="source">NPR</div>
+      <a class="read-more" href="https://www.npr.org/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-hot">🔥 热点</span>
+        <span class="news-date">2027-01-01</span>
+      </div>
+      <h3>NSA 罕见公开预警：AI 正在威胁数字安全</h3>
+      <p>美国国安局罕见公开发声，警告 AI 驱动的攻击正快速压缩防守方的反应窗口。多家网络安全公司称，攻击者自动化速度已超出人工响应能力。</p>
+      <div class="source">PBS</div>
+      <a class="read-more" href="https://www.pbs.org/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-gov">🏛 政策</span>
+        <span class="news-date">2027-01-01</span>
+      </div>
+      <h3>一个月内五个州宣布“网络紧急状态”</h3>
+      <p>弗吉尼亚成为本月第五个因 AI 驱动网络攻击宣布紧急状态的州。此前 The Hill 统计已有 5 州启动同类机制，地方层面开始以灾害响应方式应对 AI 攻击。</p>
+      <div class="source">Axios / The Hill</div>
+      <a class="read-more" href="https://www.axios.com/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-gov">🏛 政策</span>
+        <span class="news-date">2027-01-01</span>
+      </div>
+      <h3>AI 实验室按白宫协议引入第三方安全审计</h3>
+      <p>Semafor 独家披露，多家头部 AI 实验室已按白宫主导的协议聘请外部安全审计机构，对模型与发布流程进行独立审查，行业自律开始带上合规色彩。</p>
+      <div class="source">Semafor</div>
+      <a class="read-more" href="https://www.semafor.com/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-tech">⚡ 模型</span>
+        <span class="news-date">2027-01-01</span>
+      </div>
+      <h3>River AI 两个月造出 River-1-Base 新模型</h3>
+      <p>River AI 发布 River-1-Base，宣称从零开发仅用 60 天，主打高性能与快速迭代节奏，被视为中小团队在算力受限条件下追赶第一梯队的样本。</p>
+      <div class="source">SiliconANGLE</div>
+      <a class="read-more" href="https://siliconangle.com/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-hot">🔥 热点</span>
+        <span class="news-date">2027-01-01</span>
+      </div>
+      <h3>谷歌调查 Gemini 代码被盗，AI 加密担忧升温</h3>
+      <p>洛杉矶时报报道谷歌正调查一起 Gemini 相关代码被盗事件。同期 Anthropic 承诺把网络安全列为 2027 年最高优先级，行业安全投入被动加速。</p>
+      <div class="source">Los Angeles Times / SiliconANGLE</div>
+      <a class="read-more" href="https://www.latimes.com/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-biz">💼 商业</span>
+        <span class="news-date">2027-01-01</span>
+      </div>
+      <h3>FAA 与 AI 空管公司达成“持股”协议</h3>
+      <p>美国联邦航空管理局与 AI 初创 Air Space Intelligence 达成协议，将获得该公司潜在股权。监管机构以股权换技术主导权的做法，开创了监管合作新模式。</p>
+      <div class="source">CNBC / Politico</div>
+      <a class="read-more" href="https://www.cnbc.com/" target="_blank">查看原文</a>
+    </div>
+    <div class="news-card">
+      <div class="meta">
+        <span class="tag tag-gov">🏛 政策</span>
+        <span class="news-date">2027-01-01</span>
+      </div>
+      <h3>特拉华州 2027 年起收紧雇主使用 AI 用工规则</h3>
+      <p>新规 1 月起生效，雇主在招聘、晋升中使用 AI 与用户画像工具将面临更严格的告知与审计要求，AI 人力资源合规进入可执行阶段。</p>
+      <div class="source">Ogletree</div>
+      <a class="read-more" href="https://www.ogletree.com/" target="_blank">查看原文</a>
+    </div></div>
+  <div class="section-title">
+    <div class="icon">💡</div>
+    <h2>今日洞察</h2>
+  </div>
+  <div class="insight-card">
+    <div class="insight-topic">🎯 今日话题</div>
+    <h3>2026 到 2027：AI 的叙事重心，从“能力”转向“失控”</h3>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>事实</div>
+      <ul><li>NPR 把 2026 定义为 AI 变得“无法忽视”的一年，讨论从工具效用转向系统代价。</li><li>NSA 罕见公开预警，一个月内五个美国州因 AI 驱动攻击宣布网络紧急状态。</li><li>微软 AI 负责人预测 2027 年将出现“严重失控”事件；Anthropic 把网络安全列为年度最高优先级。</li><li>监管方开始用股权、第三方审计、备案与举报制度这些“制度工具”介入，AI 治理进入落地阶段。</li></ul>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>观点</div>
+      <p>2026 年的关键词是渗透，2027 年的关键词很可能是治理。当攻防速度差拉大、州级政府开始按灾害响应的方式应对 AI 攻击，安全就不再是模型发布后的补丁，而是产品定义的一部分。谁能在训练、发布、运维每个环节嵌入可审计的安全边界，谁才有资格谈规模化；反过来，把安全当作公关话术的玩家，会在第一次事故里一次性付清此前省下的成本。</p>
+      <div class="highlight">“最危险的不是 AI 变强，而是它变强时，我们还在用上个世纪的响应速度。”</div>
+    </div>
+    <div class="insight-block">
+      <div class="insight-block-title"><div class="dot"></div>打工人视角</div>
+      <div class="worker-tips"><div class="worker-tip"><div class="num">1</div><p>盘点你的业务里有多少环节依赖 AI 输出，明确哪些环节一旦出错必须有人复核。</p></div><div class="worker-tip"><div class="num">2</div><p>给 AI 工具设一条“不可逆动作”红线：涉及付款、删数据、对外发送，必须人工确认。</p></div><div class="worker-tip"><div class="num">3</div><p>关注 1 月起生效的 AI 用工与备案新规，提前把合规材料准备到“随时可交”的状态。</p></div></div>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <div class="footer">由 <span>小猪猪🐷</span> 自动整理 · 每日 09:00 更新</div>
+</div>
+</body>
+</html>
